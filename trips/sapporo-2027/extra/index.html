@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>北海道冬旅（2027/02/12–02/21・Tomamu五晚）</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/app-icon-spk-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="images/app-icon-spk-32.png">
+<style>
+:root{--navy:#0c2a43;--ink:#10263a;--muted:#5b6b7a;--paper:#fbf8f2;--cream:#f3ead8;--gold:#d6a85a;--line:rgba(255,255,255,.22);--r:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--navy);color:#fff;min-height:100vh;padding:28px 16px 0}
+.box{max-width:520px;margin:0 auto}
+.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:700}
+h1{font-size:28px;line-height:1.2;margin:6px 0 6px;letter-spacing:.02em}
+.meta{font-size:12px;line-height:1.5;color:rgba(255,255,255,.7);margin-bottom:10px}
+.cd{display:inline-block;font-size:13px;font-weight:700;color:var(--navy);background:var(--gold);border-radius:999px;padding:4px 11px}
+.cd:empty{display:none}
+.route{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 24px;position:relative}
+.route:before{content:"";position:absolute;left:12.5%;right:12.5%;top:6px;border-top:2px dashed var(--line)}
+.route li{text-align:center;position:relative}
+.route i{display:block;width:14px;height:14px;margin:0 auto 7px;border-radius:50%;background:var(--navy);border:2px solid rgba(255,255,255,.55)}
+.route li.stay i{background:#fff;border-color:#fff}
+.route li.now i{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px rgba(214,168,90,.28)}
+.route b{display:block;font-size:13px;font-weight:700;white-space:nowrap}
+.route small{display:block;font-size:11px;opacity:.65;margin-top:2px;white-space:nowrap}
+.route li.now b{color:var(--gold)}
+a.card{display:flex;gap:12px;color:var(--ink);text-decoration:none;background:var(--paper);border-radius:var(--r);padding:14px;transition:transform .12s,box-shadow .12s;outline:none}
+a.card:hover{box-shadow:0 6px 18px rgba(0,0,0,.28)}
+a.card:active{transform:scale(.98)}
+a.card:focus-visible{box-shadow:0 0 0 3px var(--gold)}
+.ic{flex:none;width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#e8eef3}
+a.card h2{font-size:16px;line-height:1.3}
+a.card p{font-size:12px;line-height:1.5;color:var(--muted);margin-top:3px}
+a.feat{background:var(--cream);padding:18px 16px;align-items:center;margin-bottom:10px;border-left:5px solid var(--gold)}
+a.feat .ic{width:52px;height:52px;font-size:28px;background:#fff}
+a.feat h2{font-size:20px}
+a.feat p{font-size:13px}
+a.feat .go{margin-left:auto;font-size:22px;color:#a17a3a;flex:none}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;color:#8a6428;margin-bottom:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid a.card{flex-direction:column;gap:10px;min-height:128px}
+.sec{font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.6);font-weight:700;margin:18px 2px 8px}
+a.sos{margin-top:10px;align-items:center;border-left:5px solid #b3261e}
+a.sos .ic{background:#fde8e6}
+a.sos .go{margin-left:auto;font-size:20px;color:#b3261e;flex:none}
+.foot{text-align:center;font-size:12px;line-height:1.6;color:#b5ced9;padding:20px 0 40px}
+@media (min-width:480px){h1{font-size:32px}.grid a.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="box">
+<div class="eyebrow">HOKKAIDO・2027 冬</div>
+<h1>北海道冬旅・10日</h1>
+<p class="meta">02/12 桃園 → 新千歲・5 大人・回札幌途中可順遊登別</p>
+<span class="cd" id="cd"></span>
+<ol class="route" id="route" aria-label="每晚住哪裡">
+<li class="stay" data-s="2027-02-12" data-e="2027-02-13"><i></i><b>札幌</b><small>2/12–13・2晚</small></li>
+<li class="stay" data-s="2027-02-14" data-e="2027-02-18"><i></i><b>Tomamu</b><small>2/14–18・5晚</small></li>
+<li class="stay" data-s="2027-02-19" data-e="2027-02-20"><i></i><b>札幌</b><small>2/19–20・2晚</small></li>
+<li data-s="2027-02-21" data-e="2027-02-21"><i></i><b>返台</b><small>2/21</small></li>
+</ol>
+<a class="card feat" href="itinerary.html?v=20261117-ad"><span class="ic">🗓</span><span><span class="tag">每天必看</span><h2>10天行程初稿</h2><p>住宿一覽與入住退房時間・每日 A／B 備案・可勾選規劃</p></span><span class="go" aria-hidden="true">→</span></a>
+<div class="sec">討論與行前</div>
+<div class="grid">
+<a class="card" href="guide.html"><span class="ic">💬</span><span><h2>討論區</h2><p>札幌、小樽、富良野、旭川、登別・具名投票，全團同步</p></span></a>
+<a class="card" href="prep.html"><span class="ic">🧳</span><span><h2>雪國準備事項</h2><p>防寒、雪靴、租車雪胎、航班延誤・勾選式清單</p></span></a>
+</div>
+<div class="sec">旅途工具</div>
+<div class="grid">
+<a class="card" href="shop.html"><span class="ic">🎁</span><span><h2>我的採買</h2><p>自己的購物清單・勾已買・台幣換算</p></span></a>
+<a class="card" href="split.html"><span class="ic">💴</span><span><h2>分帳</h2><p>記誰付了什麼，拍收據自動填，最後算誰給誰</p></span></a>
+</div>
+<a class="card sos" href="emergency.html"><span class="ic">🆘</span><span><h2>緊急資訊</h2><p>110／119・駐札幌辦事處・住宿電話・暴風雪</p></span><span class="go" aria-hidden="true">→</span></a>
+<a href="admin.html" title="管理（主揪用）" aria-label="管理（主揪用）" style="position:fixed;bottom:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(16,41,63,.35);display:flex;align-items:center;justify-content:center;font-size:15px;text-decoration:none;opacity:.6">🔑</a>
+<div class="foot">圖片來自 Wikimedia Commons・價格時間出發前請複查<br>版本 20261221-sos</div>
+<script>
+(function(){try{
+var f=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'});
+var q=(location.search.match(/[?&]d=(\d{4}-\d{2}-\d{2})/)||[])[1];
+var today=q||f.format(new Date());var t0=Date.parse(today+'T00:00:00Z'),dep=Date.parse('2027-02-12T00:00:00Z');
+var n=Math.round((dep-t0)/864e5),cd=document.getElementById('cd'),txt,where='';
+[].forEach.call(document.querySelectorAll('#route li'),function(li){
+  if(today>=li.getAttribute('data-s')&&today<=li.getAttribute('data-e')){li.className+=' now';where=li.querySelector('b').textContent;}
+});
+if(n>1)txt='還有 '+n+' 天出發';else if(n===1)txt='明天出發';else if(n===0)txt='今天出發・今晚住札幌';
+else if(n>=-8)txt='第 '+(1-n)+' 天・今晚住'+(/^[A-Za-z]/.test(where)?' ':'')+where;else if(n===-9)txt='今天返台';else txt='旅程結束，辛苦了';
+cd.textContent=txt;
+}catch(e){}})();
+</script>
+</div>
+<script>
+try{if(sessionStorage.getItem('admin_ok')==='1'){var a=document.createElement('a');a.href='https://a4623671.github.io/trips-hub/';a.textContent='‹‹ 管理首頁';a.style.cssText='position:fixed;top:14px;left:14px;background:rgba(16,41,63,.55);color:#fff;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.2)';document.body.appendChild(a);}}catch(e){}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register("sw.js").catch(function(){});});</script>
+<script src="site-update.js?v=20261220-upd" defer></script>
+</body>
+</html>

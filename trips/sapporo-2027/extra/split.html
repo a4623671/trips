@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分帳・北海道冬旅</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/app-icon-spk-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="images/app-icon-spk-32.png">
+<meta name="theme-color" content="#0c2a43">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#fbf8f2;color:#10263a;line-height:1.6}
+.topbar{background:#fffdf8;border-bottom:1px solid #e4d9c4;padding:10px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.topbar a{color:#10293f;text-decoration:none;font-weight:700}
+.topbar .sync{margin-left:auto;font-size:12.5px;color:#5b6b7c;text-align:right}
+.topbar .sync.err{color:#b45309}
+.hero{background:#0c2a43;color:#fff;padding:18px 16px 16px;border-bottom:3px solid #d6a85a}
+.hero .eb{font-size:11px;letter-spacing:.16em;color:#d6a85a;font-weight:700}
+.hero h1{font-size:21px}.hero p{font-size:13px;opacity:.95;margin-top:2px}
+.wrap{padding:12px 12px 90px;max-width:760px;margin:0 auto}
+.box{background:#fff;border:1px solid #e4d9c4;border-radius:14px;padding:12px 14px;margin:12px 0}
+.box h2{font-size:17px;margin-bottom:8px;color:#10293f;display:flex;align-items:center;gap:8px}
+.box h2 small{font-size:12.5px;font-weight:400;color:#5b6b7c;margin-left:auto}
+.muted{color:#5b6b7c;font-size:12.5px}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid #d8cbb2;background:#fff;border-radius:10px;padding:7px 12px;font-size:14.5px;color:#10293f}
+.btn.pri{background:#0c2a43;border-color:#0c2a43;color:#fff;font-weight:700}
+.btn.sm{padding:4px 9px;font-size:13px}
+.btn.del{color:#b91c1c;border-color:#f1c4c4}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid #d8cbb2;border-radius:999px;padding:5px 12px;background:#fff;font-size:14.5px;color:#1f2d3a}
+.chip[aria-pressed="true"]{background:#0c2a43;border-color:#0c2a43;color:#fff}
+.seg{display:inline-flex;border:1px solid #d8cbb2;border-radius:10px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:6px 12px;font-size:14px;color:#1f2d3a}
+.seg button[aria-pressed="true"]{background:#10293f;color:#fff}
+label.f{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;color:#33475b}
+input[type=text],input[type=number],input[type=date],select{width:100%;font-size:16px;padding:8px 10px;border:1px solid #d8cbb2;border-radius:9px;background:#fff;color:inherit}
+.row{display:flex;gap:8px;align-items:flex-end}
+.row>*{flex:1}
+.row>.cur{flex:0 0 96px}
+.prow{display:flex;align-items:center;gap:8px;margin:5px 0}
+.prow .nm{flex:1;font-size:15px}
+.prow input{width:110px;flex:0 0 110px}
+.sum{font-size:13px;margin-top:6px}
+.sum.bad{color:#b91c1c}
+.bal{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #e8dfcc;font-size:15px}
+.bal:last-child{border-bottom:0}
+.pos{color:#15803d;font-weight:700}.neg{color:#b91c1c;font-weight:700}
+.sact{margin-top:8px}
+.sact:empty{display:none}
+.btn.pri{background:#0c2a43;border-color:#0c2a43;color:#fff;font-weight:700}
+.btn.wide{width:100%;padding:10px 12px}
+.sask{border:1px solid #0c2a43;border-radius:10px;padding:10px}
+.sask p{margin:0 0 8px;font-size:14px}
+.srow{display:flex;gap:8px}.srow .btn{flex:1}
+.sdone{margin-top:8px;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px}
+.sdone .sh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;color:#0c2a43;margin-bottom:4px}
+.sdone .sl{display:flex;align-items:center;gap:5px;padding:3px 0;color:var(--mut)}
+.sdone .sl b{margin-left:auto;color:var(--fg)}
+.tw{display:block;font-size:12px;font-weight:400;color:var(--mut);line-height:1.2}
+b.amt{text-align:right}
+.bal .tw{display:inline;margin-left:4px}
+.pay{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;background:#f3ead8;margin:6px 0;font-size:15.5px}
+.pay b{font-variant-numeric:tabular-nums}
+.ent{padding:9px 0;border-bottom:1px solid #efe7d8}
+.ent:last-child{border-bottom:0}
+.ent .t{display:flex;gap:8px;align-items:baseline}
+.ent .t .ti{flex:1;font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.ent .t .am{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+.ent .m{font-size:12.5px;color:#5b6b7c}
+.ent .a{display:flex;gap:6px;margin-top:5px}
+.ent.wait .m::after{content:"・還沒送出";color:#b45309}
+/* 誰付誰分：每人一色的圓形頭像，付一列、分一列，下面一條比例色條 */
+:root{--mut:#5b6b7c;--line:#e4d9c4;--ink:#10293f;--inv:#fff;--fg:#1f2d3a}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.av{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c,#6b7785);color:#fff;font-size:12px;font-weight:800;line-height:1;flex:0 0 auto}
+.av.lg{width:26px;height:26px;font-size:13.5px}
+.pn{display:inline-flex;align-items:center;gap:6px}
+/* 篩選列：看誰、看哪天；選了人就出現他的小計 */
+.filters{display:grid;gap:6px;margin:0 0 6px}
+.frow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 0 2px}
+.frow:empty{display:none}
+.frow::-webkit-scrollbar{display:none}
+.fc{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:3px 11px 3px 3px;font-size:13.5px;white-space:nowrap}
+.fc.t{padding:4px 11px}
+.fc[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--inv);font-weight:700}
+.whobox{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:2px 0 10px;background:rgba(127,127,127,.06);background:color-mix(in srgb,var(--c) 7%,transparent)}
+.whobox .wh{display:flex;align-items:center;gap:8px;font-size:16px}
+.whobox .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 10px;font-size:12px;color:var(--mut)}
+.whobox .nums b{display:block;font-size:15.5px;color:var(--fg);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.whobox .seg{display:flex}.whobox .seg button{flex:1}
+#list.focus .tk:not(.hl){opacity:.5}
+.tk.hl{box-shadow:0 0 0 2px var(--c)}
+.pr.hl b{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:3px}
+.flow{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px 8px;align-items:center;margin-top:7px}
+.lb{font-size:11.5px;font-weight:800;color:var(--mut);text-align:center;border:1px solid var(--line);border-radius:5px;line-height:20px}
+.pr{display:flex;align-items:center;gap:7px;font-size:15px;min-width:0}
+.note{font-size:12px;color:var(--mut);font-weight:400}
+.tks{display:flex;flex-wrap:wrap;gap:5px}
+.tk{display:inline-flex;align-items:center;gap:5px;padding:2px 9px 2px 2px;border-radius:999px;background:rgba(127,127,127,.12);background:color-mix(in srgb,var(--c) 15%,transparent);font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{grid-column:2;display:flex;gap:2px;height:6px;border-radius:3px;overflow:hidden}
+.bar i{display:block;min-width:4px;background:var(--c)}
+.ent .ft{display:flex;align-items:center;gap:8px;margin-top:7px}
+.ent .ft .m{flex:1;min-width:0}
+.pay .arw{color:var(--mut);margin:0 2px}
+.bal .pn{gap:7px}
+.cats{margin:10px 0 4px;padding:10px;border:1px solid var(--line);border-radius:10px}
+.cats .ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.cbar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line);margin-bottom:4px}
+.cbar i{display:block;min-width:3px}
+.s0{background:#0c2a43}.s1{background:rgba(12,42,67,.72)}.s2{background:rgba(12,42,67,.5)}.s3{background:rgba(12,42,67,.32)}.s4{background:rgba(12,42,67,.18)}
+.crow{display:grid;grid-template-columns:10px 22px 1fr auto 38px;align-items:center;gap:6px;width:100%;padding:7px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.crow:last-of-type{border-bottom:0}
+.crow>i{width:10px;height:10px;border-radius:2px}
+.crow .ce{font-size:16px;line-height:1}
+.crow .cn{min-width:0;font-weight:700}.crow .cn small{margin-left:6px;font-weight:400;color:var(--mut)}
+.crow .cp{text-align:right;color:var(--mut);font-size:12px}
+.crow[aria-pressed="true"]{background:color-mix(in srgb,#0c2a43 12%,transparent);box-shadow:inset 3px 0 0 #0c2a43}
+.cats .note{margin:6px 0 0;font-size:12px}
+.day{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:800;color:#0c2a43;margin:14px 0 2px;padding-bottom:3px;border-bottom:1px solid var(--line)}
+.day small{font-size:12px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums}
+.rates{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:14px}
+.fab{position:fixed;right:16px;bottom:18px;z-index:20;border-radius:999px;padding:12px 18px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:16px}
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,94vw);max-height:92vh;margin:auto}
+.prow label.nm{display:flex;align-items:center;gap:10px;padding:4px 0;cursor:pointer}
+.prow label.nm input{width:22px;height:22px;flex:0 0 22px;accent-color:#0c2a43}
+dialog::backdrop{background:rgba(10,20,30,.45)}
+.dlg{padding:14px 16px}
+.dlg h3{font-size:18px;margin-bottom:4px}
+.scan{display:flex;gap:8px;align-items:center;margin:6px 0 2px}
+.scan .btn{flex:1}
+.lnk{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;font-size:14px;padding:8px 4px;opacity:.75}
+#scanMsg.bad{color:#b3261e;opacity:1}
+.its{font-size:14px;margin:4px 0 2px}
+.its div{display:flex;gap:8px;padding:3px 0;border-bottom:1px dashed rgba(127,127,127,.3)}
+.its div span:first-child{flex:1}
+.its small{opacity:.7}
+.ent details{margin-top:4px;font-size:14px}
+.ent summary{cursor:pointer;opacity:.8}
+.dlg .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;position:sticky;bottom:0;background:inherit;padding-top:8px}
+.err{color:#b91c1c;font-size:13px;min-height:18px;margin-top:6px}
+.empty{color:#5b6b7c;font-size:14px;padding:6px 0}
+@media (prefers-color-scheme:dark){
+body{background:#0c1a2a;color:#eaf1f8}
+.topbar,.box,dialog,.chip,.seg button,.btn,input[type=text],input[type=number],input[type=date],select{background:#132a42;border-color:rgba(255,255,255,.16);color:#eaf1f8}
+.topbar a,.box h2,.btn{color:#eaf1f8}
+.btn.pri,.chip[aria-pressed="true"]{background:#d6a85a;border-color:#d6a85a;color:#0c2a43}
+.seg button[aria-pressed="true"]{background:#eaf1f8;color:#0c1a2a}
+.pay{background:#1b3550}.ent{border-color:rgba(255,255,255,.08)}
+.muted,.ent .m,.topbar .sync{color:#a9bccd}
+label.f{color:#c9d6e2}
+:root{--mut:#a9bccd;--line:rgba(255,255,255,.18);--ink:#eaf1f8;--inv:#0c1a2a;--fg:#eaf1f8}
+.day,.sdone .sh{color:#d6a85a}.sask{border-color:#d6a85a}
+.s0{background:#d6a85a}.s1{background:rgba(214,168,90,.72)}.s2{background:rgba(214,168,90,.5)}.s3{background:rgba(214,168,90,.32)}.s4{background:rgba(214,168,90,.18)}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">‹ 首頁</a><span id="sync" class="sync" role="status" aria-live="polite"></span></div>
+<div class="hero"><div class="eb">HOKKAIDO・分帳</div><h1>💴 分帳</h1><p>誰先付、誰有份記下來，最後算出誰該給誰多少。大家共用同一本帳。</p></div>
+<div class="wrap">
+
+<div class="box" id="settleBox">
+<h2>結算 <small id="settleNote"></small></h2>
+<div class="seg" role="group" aria-label="結算幣別"><button type="button" data-settle="JPY">用日圓算</button><button type="button" data-settle="TWD">換成台幣</button></div>
+<div id="rateMissing" class="err" hidden></div>
+<div id="pays" style="margin-top:8px"></div>
+<p id="twdNote" class="muted" style="font-size:12px;margin:4px 0 0" hidden></p>
+<div id="settleAct" class="sact"></div>
+<details style="margin-top:8px"><summary class="muted">每個人的收支</summary><div id="bals" style="margin-top:6px"></div></details>
+</div>
+
+<div class="box">
+<h2>帳目 <small id="cnt"></small></h2>
+<div class="filters" id="filters"><div class="frow" id="fWho" aria-label="看誰"></div><div class="frow" id="fDay" aria-label="看哪天"></div></div>
+<div class="whobox" id="who" hidden></div>
+<div class="cats" id="cats" hidden></div>
+<div id="list"></div>
+</div>
+
+<div class="box">
+<h2>成員</h2>
+<div class="chips" id="members"></div>
+<div class="row" style="margin-top:8px"><input type="text" id="newMember" maxlength="12" placeholder="新增成員名字"><button class="btn" type="button" id="addMember" style="flex:0 0 auto">加入</button></div>
+<p class="muted" style="margin-top:6px">名字和採買頁的身分一樣用。成員有帳目時不能刪。</p>
+</div>
+
+<div class="box">
+<h2>匯率 <small>自動</small></h2>
+<p id="fxNow" aria-live="polite">抓匯率中…</p>
+<label class="f" for="myRate" style="margin-top:10px">回國換台幣用的匯率（選填）</label>
+<div class="row"><input type="number" id="myRate" inputmode="decimal" min="0" step="0.0001" placeholder="例：台銀日圓現金賣出 0.2120"><button class="btn" type="button" id="myRateClr" style="flex:0 0 auto" hidden>清除</button></div>
+<p class="muted" style="margin-top:4px;font-size:13px">填了以後，結算和每人小計旁的台幣約略值就用這個數字算。只存在這支手機、只改畫面上的台幣數字，不改帳本，也不影響每筆帳本身的換算。</p>
+<p class="muted" style="margin-top:6px">每筆帳自動用它那天的匯率（國際中間價，每天更新一次），不用手動填。沒網路時先用最近抓過的那天，連上網路會自動補成當天的。</p>
+</div>
+
+<p class="muted">帳本放在全團共用的資料區（和沖繩那本分開），大家都能新增和修改；沒網路時先存在這支手機，連上後自動送出。</p>
+</div>
+
+<button class="btn pri fab" type="button" id="addBtn">＋ 記一筆</button>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+<form class="dlg" id="form" method="dialog" novalidate>
+<h3 id="dlgTitle">記一筆</h3>
+<div class="scan"><button class="btn" type="button" id="scanBtn">📷 拍收據自動填</button><input type="file" id="scanFile" accept="image/*" hidden><button class="lnk" type="button" id="scanKey">換金鑰</button></div>
+<p class="muted" id="scanMsg" aria-live="polite">照片會傳給 Google Gemini 辨識金額和品項，填好後再自己看一眼。</p>
+<details id="scanItems" hidden><summary></summary><div class="its"></div></details>
+<label class="f" for="fTitle">買了什麼</label>
+<input type="text" id="fTitle" maxlength="40" placeholder="例：二條市場海鮮丼" required>
+<div class="row">
+<div><label class="f" for="fAmt">金額</label><input type="number" id="fAmt" inputmode="decimal" min="0" step="any" required></div>
+<div class="cur"><label class="f" for="fCur">幣別</label><select id="fCur"><option value="JPY">日圓</option><option value="TWD">台幣</option><option value="USD">美元</option></select></div>
+</div>
+<div class="row">
+<div><label class="f" for="fDate">日期</label><input type="date" id="fDate"></div>
+<div><label class="f" for="fPayer">誰付的</label><select id="fPayer"></select></div>
+</div>
+<label class="f" for="fCat">類別</label>
+<select id="fCat"><option value="">自動判斷（看名稱）</option><option value="food">🍣 餐飲</option><option value="move">🚕 交通</option><option value="shop">🛍️ 購物</option><option value="fun">🎟️ 玩樂</option><option value="other">📦 其他</option></select>
+<label class="f">怎麼分</label>
+<div class="seg" role="group" aria-label="分法"><button type="button" data-mode="eq">平分</button><button type="button" data-mode="shr">按份數</button><button type="button" data-mode="amt">各自金額</button></div>
+<div id="parts" style="margin-top:6px"></div>
+<div id="partSum" class="sum"></div>
+<div class="err" id="fErr"></div>
+<div class="acts"><button class="btn del" type="button" id="fDel" hidden>刪除</button><span style="flex:1"></span><button class="btn" type="button" id="fCancel">取消</button><button class="btn pri" type="submit">儲存</button></div>
+</form>
+</dialog>
+
+<script src="trip-data.js?v=20261221-sos"></script>
+<script src="split.js?v=20261221-sos"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register("sw.js").catch(function(){});});</script>
+<script src="site-update.js?v=20261220-upd" defer></script>
+</body>
+</html>

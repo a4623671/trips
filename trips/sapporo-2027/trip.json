@@ -28,14 +28,14 @@
     "keyName": "okinawa_sync_key_v1"
   },
   "app": {
-    "name": "札幌十日遊",
-    "shortName": "札幌",
-    "color": "#1d3557",
+    "name": "北海道冬旅",
+    "shortName": "北海道",
+    "color": "#0c2a43",
     "icon": "app-icon-spk",
     "url": "https://a4623671.github.io/trips/sapporo-2027/",
-    "title": "札幌十日遊（2027/2/12–2/21）",
-    "nickname": "札幌十日遊",
-    "offlineTitle": "札幌十日遊・離線行程",
+    "title": "北海道冬旅（2027/2/12–2/21）",
+    "nickname": "北海道冬旅",
+    "offlineTitle": "北海道冬旅・離線行程",
     "planTitle": "行程排程板・札幌（2027/2/12–21）",
     "prepTitle": "札幌行前準備清單"
   },

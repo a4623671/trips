@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>緊急資訊・北海道冬旅</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/app-icon-spk-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="images/app-icon-spk-32.png">
+<meta name="theme-color" content="#0c2a43">
+<style>
+:root{--navy:#0c2a43;--ink:#10263a;--mut:#5b6b7a;--paper:#fbf8f2;--cream:#f3ead8;--gold:#d6a85a;--gold-d:#8a6428;--line:#e4d9c4;--card:#fff;--red:#b3261e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+a{color:var(--navy)}
+.topbar{background:#fffdf8;border-bottom:1px solid var(--line);padding:10px 14px;position:sticky;top:0;z-index:10}
+.topbar a{text-decoration:none;font-weight:700}
+.hero{background:var(--navy);color:#fff;padding:18px 16px 16px;border-bottom:3px solid var(--gold)}
+.hero .eb{font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:700}
+.hero h1{font-size:21px}
+.hero p{font-size:13px;opacity:.9;margin-top:2px}
+.jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 12px 0;max-width:640px;margin:0 auto}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto;border:1px solid #d8cbb2;background:var(--card);border-radius:999px;padding:4px 12px;font-size:13.5px;text-decoration:none;color:var(--navy);white-space:nowrap}
+.wrap{padding:4px 12px 40px;max-width:640px;margin:0 auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0;scroll-margin-top:56px}
+.box h2{font-size:17px;color:var(--navy);margin-bottom:8px}
+.box h3{font-size:15px;color:var(--navy);margin:12px 0 4px}
+.box h3:first-of-type{margin-top:4px}
+.muted{color:var(--mut);font-size:12.5px}
+.call{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff}
+.call:active{transform:scale(.99)}
+.call:focus-visible,.jump a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.call b{font-size:20px;font-variant-numeric:tabular-nums;color:var(--navy);white-space:nowrap}
+.call span{flex:1;min-width:0;font-weight:700;font-size:15px;line-height:1.35}
+.call small{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:2px}
+.call.col{flex-wrap:wrap;row-gap:2px}
+.call.col b{flex:1 1 100%;font-size:21px;order:0}
+.call.col span{order:1}
+.call.col .tel{order:0;position:absolute;right:12px;top:12px}
+.call{position:relative}
+.call.big{background:var(--red);border-color:var(--red);color:#fff}
+.call.big b{font-size:32px;color:#fff;min-width:64px}
+.call.big small{color:rgba(255,255,255,.88)}
+.call .tel{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--gold-d)}
+.call.big .tel{color:#fff}
+.info{font-size:14px;margin:4px 0}
+.info dt{font-weight:700;color:var(--navy);font-size:13px;margin-top:6px}
+.info dd{margin:0}
+.tip{background:var(--cream);border-radius:10px;padding:8px 10px;font-size:13.5px;margin-top:8px}
+.tip b{color:var(--navy)}
+ul.do{padding-left:1.2em;font-size:14.5px}
+ul.do li{margin:4px 0}
+.mine label{display:block;font-size:13px;font-weight:700;margin-top:8px;color:#33475b}
+.mine input{display:block;width:100%;margin-top:3px;font-size:16px;padding:8px 10px;border:1px solid #d8cbb2;border-radius:9px;background:#fff;color:inherit;font-weight:400}
+.saved{font-size:12.5px;color:#15803d;min-height:18px;margin-top:6px}
+.saved.bad{color:var(--red)}
+.ja{font-size:19px;font-weight:700;margin-top:8px}
+.src{font-size:12px;color:var(--mut);margin:14px 2px 0;line-height:1.7}
+@media (prefers-color-scheme:dark){
+:root{--paper:#0c1a2a;--ink:#eaf1f8;--mut:#a9bccd;--line:rgba(255,255,255,.14);--card:#132a42;--cream:#1b3550;--gold-d:#e2bd7c}
+a,.box h2,.box h3,.call b,.info dt,.tip b,.jump a{color:#eaf1f8}
+.topbar{background:#132a42}
+.call,.mine input,.jump a{background:#132a42;border-color:rgba(255,255,255,.18);color:#eaf1f8}
+.call.big{background:#b3261e;border-color:#b3261e}
+.mine label{color:#c9d6e2}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">‹ 首頁</a></div>
+<div class="hero"><div class="eb">HOKKAIDO・SOS</div><h1>🆘 緊急資訊</h1><p>電話號碼直接點就能撥。出發前先打開一次，確認看得到。</p></div>
+<nav class="jump" aria-label="跳到">
+<a href="#jp">報警・救護</a><a href="#tw">駐札幌辦事處</a><a href="#stay">住宿電話</a><a href="#snow">暴風雪・航班</a><a href="#mine">自己填</a><a href="#ja">日文求助</a>
+</nav>
+<div class="wrap">
+
+<div class="box" id="jp">
+<h2>日本緊急電話</h2>
+<a class="call big" href="tel:110"><b>110</b><span>警察<small>被偷、被搶、車禍、走失</small></span><span class="tel">撥打</span></a>
+<a class="call big" href="tel:119"><b>119</b><span>救護車・消防<small>急病、受傷、火災、雪地意外</small></span><span class="tel">撥打</span></a>
+<a class="call" href="tel:+81-11-272-7119"><b>#7119</b><span>救急安心センターさっぽろ<small>不確定要不要叫救護車時，打來問護理師。24 小時，有中文。札幌市內，Tomamu 不在範圍</small></span><span class="tel">撥打</span></a>
+<a class="call col" href="tel:+81-50-3816-2787"><b>050-3816-2787</b><span>日本政府觀光局訪日旅客熱線<small>24 小時，有中文。生病、受傷、遇到災害不知道找誰時可以問</small></span><span class="tel">撥打</span></a>
+<p class="muted">#7119 那顆按下去會撥 011-272-7119，是同一個窗口，台灣手機漫遊也能打。</p>
+</div>
+
+<div class="box" id="tw">
+<h2>台灣駐札幌辦事處</h2>
+<p class="muted">台北駐日經濟文化代表處札幌分處，負責北海道。護照遺失、被捕、重大意外找這裡。</p>
+<a class="call col" href="tel:+81-80-1460-2568"><b>080-1460-2568</b><span>急難緊急電話<small>護照遺失、車禍、被捕等重大急難才撥</small></span><span class="tel">撥打</span></a>
+<a class="call col" href="tel:+81-11-222-2930"><b>011-222-2930</b><span>辦事處總機<small>週一至週五 09:00–12:00、13:00–18:00</small></span><span class="tel">撥打</span></a>
+<dl class="info">
+<dt>地址</dt><dd><a href="https://maps.google.com/?q=札幌市中央區北4條西4丁目1番地 伊藤大樓">札幌市中央區北4條西4丁目1番地 伊藤大樓5樓</a></dd>
+<dt>補辦護照・入境證</dt><dd>週一至週五 10:00–12:00、13:30–15:30</dd>
+</dl>
+<div class="tip"><b>聯絡不上辦事處時</b>：外交部緊急聯絡中心全球免付費專線，用日本當地的手機或市話撥 <a href="tel:00101080008850885">001-010-800-0885-0885</a>（KDDI）或 <a href="tel:006101080008850885">0061-010-800-0885-0885</a>（SoftBank）。公用電話打不通。</div>
+</div>
+
+<div class="box" id="stay">
+<h2>住宿電話</h2>
+<h3>2/12–14 託凱迪飯店（ホテル時計台）</h3>
+<a class="call col" href="tel:+81-11-222-7211"><b>011-222-7211</b><span>飯店櫃台<small>札幌市中央區北2條西3丁目1-35</small></span><span class="tel">撥打</span></a>
+<h3>2/14–19 RISONARE Tomamu</h3>
+<a class="call col" href="tel:+81-167-58-1145"><b>0167-58-1145</b><span>星野度假村 Tomamu 訂房<small>10:00–18:00。住進去後找櫃台，直接用房間電話</small></span><span class="tel">撥打</span></a>
+<div class="tip"><b>在 Tomamu 看病</b>：「Tomamu The Tower」裡有醫師的診所，11:00–16:00 看診，內科、外科、小兒科（星野度假村 12/5 起新設）。晚上或嚴重的直接打 119。</div>
+<h3>2/19–21 ZABO HILLS Riverside</h3>
+<a class="call col" href="tel:+81-11-211-1140"><b>011-211-1140</b><span>管理公司 Class Home<small>週一至週六 10:00–19:00，週日和國定假日沒人接。半夜的緊急聯絡看訂房確認信，填到下面「自己填」</small></span><span class="tel">撥打</span></a>
+</div>
+
+<div class="box" id="snow">
+<h2>暴風雪、封路、航班延誤</h2>
+<ul class="do">
+<li><b>JR 停駛</b>：北海道冬天暴風雪常停駛。看 <a href="https://www.jrhokkaido.co.jp/global/chinese/">JR 北海道列車運行狀態（中文）</a>。</li>
+<li><b>封路</b>：包車或租車前一晚先問司機或租車公司隔天的路況。下大雪別硬開，留在住宿等。</li>
+<li><b>航班延誤或取消</b>：看航空公司 App 和 <a href="https://www.hokkaido-airports.com/ja/new-chitose/service/information/">新千歲機場官網</a>。回程 2/21 若取消，先打航空公司改班，再打保險公司問延誤理賠要哪些證明（收據、延誤證明都留著）。</li>
+<li><b>走散了</b>：先停在原地，打電話或傳 LINE。手機沒電就回當晚住宿的大廳等。</li>
+<li><b>凍傷、跌倒</b>：手指腳趾發白發麻先進室內用溫水慢慢回溫，不要用熱水或直接烤火。跌倒撞到頭、頭暈想吐要叫救護車。</li>
+</ul>
+</div>
+
+<div class="box mine" id="mine">
+<h2>自己填（只存在這支手機）</h2>
+<p class="muted">把保單、包車或租車、訂房確認信上的電話填進來，需要時不用翻信。</p>
+<label>保險公司海外急難電話<input id="m-ins" inputmode="tel" autocomplete="off"></label>
+<label>包車或租車公司電話<input id="m-car" inputmode="tel" autocomplete="off"></label>
+<label>航空公司訂位電話<input id="m-air" inputmode="tel" autocomplete="off"></label>
+<label>ZABO HILLS 緊急聯絡（訂房確認信）<input id="m-zabo" inputmode="tel" autocomplete="off"></label>
+<label>同行家人手機（可填多個）<input id="m-family" autocomplete="off"></label>
+<div class="saved" id="m-saved" role="status" aria-live="polite"></div>
+</div>
+
+<div class="box" id="ja">
+<h2>給對方看的日文</h2>
+<p class="ja">助けてください。</p><p class="muted">請幫幫我。</p>
+<p class="ja">救急車を呼んでください。</p><p class="muted">請叫救護車。</p>
+<p class="ja">警察を呼んでください。</p><p class="muted">請叫警察。</p>
+<p class="ja">病院に連れて行ってください。</p><p class="muted">請帶我去醫院。</p>
+<p class="ja">台湾から来ました。日本語が話せません。</p><p class="muted">我從台灣來，不會說日文。</p>
+</div>
+
+<p class="src">資料來源（2026/12/20 查）：<a href="https://www.boca.gov.tw/sp-foof-countrycp-03-34-060b2-03-1.html">外交部領事事務局：日本・札幌分處</a>；<a href="https://www.boca.gov.tw/cp-87-2121-7a5da-1.html">旅外國人急難救助專線</a>；<a href="https://www.japan.travel/en/plan/hotline/">JNTO 訪日旅客熱線</a>；<a href="https://www.city.sapporo.jp/s045/201900.html">札幌市：救急安心センターさっぽろ</a>；<a href="https://hoshinoresorts.com/ja/hotels/risonaretomamu/contact/">星野度假村 RISONARE Tomamu</a>；<a href="https://www.travelvoice.jp/20261203-160944">Travel Voice：Tomamu 醫師常駐診所</a>；<a href="https://www.jalan.net/yad332606/">じゃらん：ホテル時計台</a>；<a href="https://www.zabohills-riverside.com/">ZABO HILLS Riverside</a>。出發前請再確認。</p>
+</div>
+
+<script>
+(function(){
+ var K='hokkaido-2027:emergency_mine_v1',d={};try{d=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}
+ var msg=document.getElementById('m-saved');
+ ['m-ins','m-car','m-air','m-zabo','m-family'].forEach(function(id){var el=document.getElementById(id);el.value=d[id]||'';
+  el.addEventListener('input',function(){d[id]=el.value;try{localStorage.setItem(K,JSON.stringify(d));msg.className='saved';msg.textContent='已存在這支手機';}catch(e){msg.className='saved bad';msg.textContent='這個瀏覽器存不了，請另外記下來';}});});
+})();
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register("sw.js").catch(function(){});});</script>
+<script src="site-update.js?v=20261220-upd" defer></script>
+</body>
+</html>
