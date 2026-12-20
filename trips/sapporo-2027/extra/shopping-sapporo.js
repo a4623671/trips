@@ -134,7 +134,7 @@
         save(LS_LIST + who, list); save(LS_DIRTY + who, dirty);
         lastOk = now(); save(LS_OK, lastOk);
         syncMsg = ""; syncBad = false;
-        render();
+        render(); paintSync();
         if (Object.keys(dirty).length) setTimeout(sync, 800);
       }).catch(function () {
         syncing = false; syncBad = true;
@@ -200,6 +200,7 @@
 
   function render() {
     $("who").textContent = name ? "👤 " + name : "👤 選名字";
+    paintSync();
     if (!name) { showGate(); paintRankButtons(); return; }
     $("gate").hidden = true; $("listMain").hidden = false;
     var items = live(), todo = items.filter(function (x) { return !x.b; }), done = items.filter(function (x) { return x.b; });
