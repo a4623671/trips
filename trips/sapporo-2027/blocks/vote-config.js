@@ -1,4 +1,4 @@
-/* 北海道冬旅（2/12–2/21）的投票板設定：地區分頁＋起始候選（原本討論區的 18 項 id 不變，舊票對得上；r- 開頭是 12/21 加的 10 個推薦，圖片來自 Wikimedia Commons） */
+/* 北海道冬旅（2/12–2/21）的投票板設定：地區分頁＋起始候選（原本討論區的 18 項 id 不變，舊票對得上；r- 開頭是 12/21 加的 10 個推薦，全部項目的圖片來自 Wikimedia Commons） */
 window.VOTE_EXTRA = {
  "tabs": [
   [
@@ -41,7 +41,9 @@ window.VOTE_EXTRA = {
    "intro": "02月上旬・2027檔期未公告，行程02/12起可能銜接尾巴，出發前複查",
    "where": "大通公園",
    "reason": "",
-   "status": "seed"
+   "status": "seed",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Odori_Park_Sapporo_Snow_Festival_2007.JPG/330px-Odori_Park_Sapporo_Snow_Festival_2007.JPG",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:Odori_Park_Sapporo_Snow_Festival_2007.JPG"
   },
   {
    "id": "h-sapporo-1",
@@ -53,7 +55,9 @@ window.VOTE_EXTRA = {
    "intro": "室內見學＋體驗，暴風雪日首選",
    "where": "宮之澤",
    "reason": "",
-   "status": "seed"
+   "status": "seed",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Shiroi_Koibito_Park_20260703p.jpg/330px-Shiroi_Koibito_Park_20260703p.jpg",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:Shiroi_Koibito_Park_20260703p.jpg"
   },
   {
    "id": "h-sapporo-2",
@@ -65,7 +69,9 @@ window.VOTE_EXTRA = {
    "intro": "日本新三大夜景，纜車＋展望台",
    "where": "",
    "reason": "",
-   "status": "seed"
+   "status": "seed",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/City_nightscape_of_Sapporo_from_Mt._Moiwa_20260703b.jpg/330px-City_nightscape_of_Sapporo_from_Mt._Moiwa_20260703b.jpg",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:City_nightscape_of_Sapporo_from_Mt._Moiwa_20260703b.jpg"
   },
   {
    "id": "h-sapporo-3",
@@ -77,7 +83,9 @@ window.VOTE_EXTRA = {
    "intro": "海鮮丼早餐＋札幌名物湯咖哩",
    "where": "",
    "reason": "",
-   "status": "seed"
+   "status": "seed",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Nijo_fish_Market_2014.jpg/330px-Nijo_fish_Market_2014.jpg",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:Nijo_fish_Market_2014.jpg"
   },
   {
    "id": "h-sapporo-4",
@@ -89,7 +97,9 @@ window.VOTE_EXTRA = {
    "intro": "5大人聚餐首選，需預約",
    "where": "",
    "reason": "",
-   "status": "seed"
+   "status": "seed",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Sapporo_beer_garden.jpg/330px-Sapporo_beer_garden.jpg",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:Sapporo_beer_garden.jpg"
   },
   {
    "id": "h-otaru-0",
@@ -101,7 +111,9 @@ window.VOTE_EXTRA = {
    "intro": "2027檔期未公告，夜間點燈＋運河散策",
    "where": "",
    "reason": "",
-   "status": "seed"
+   "status": "seed",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Otaru_Yuki_Akari_no_Michi.jpg/330px-Otaru_Yuki_Akari_no_Michi.jpg",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:Otaru_Yuki_Akari_no_Michi.jpg"
   },
   {
    "id": "h-otaru-1",
@@ -113,7 +125,9 @@ window.VOTE_EXTRA = {
    "intro": "伴手禮一次買齊＋試吃",
    "where": "",
    "reason": "",
-   "status": "seed"
+   "status": "seed",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Sakaimachi_street_Otaru_Hokkaido11n.jpg/330px-Sakaimachi_street_Otaru_Hokkaido11n.jpg",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:Sakaimachi_street_Otaru_Hokkaido11n.jpg"
   },
   {
    "id": "h-furano-0",
@@ -125,7 +139,9 @@ window.VOTE_EXTRA = {
    "intro": "森林小木屋夜燈，富良野必訪",
    "where": "",
    "reason": "",
-   "status": "seed"
+   "status": "seed",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/130503_Ningle_Terrace_Furano_Hokkaido_Japan01s3.jpg/330px-130503_Ningle_Terrace_Furano_Hokkaido_Japan01s3.jpg",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:130503_Ningle_Terrace_Furano_Hokkaido_Japan01s3.jpg"
   },
   {
    "id": "h-furano-1",
@@ -137,7 +153,9 @@ window.VOTE_EXTRA = {
    "intro": "自家烘焙咖哩＋雪中薰衣草舍",
    "where": "",
    "reason": "",
-   "status": "seed"
+   "status": "seed",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Farm_Tomita_1.jpg/330px-Farm_Tomita_1.jpg",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:Farm_Tomita_1.jpg"
   },
   {
    "id": "h-furano-2",
@@ -149,7 +167,9 @@ window.VOTE_EXTRA = {
    "intro": "冬季點燈青池＋拼布之路，自駕注意路面",
    "where": "",
    "reason": "",
-   "status": "seed"
+   "status": "seed",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Blue_Pond_%28234426521%29.jpeg/330px-Blue_Pond_%28234426521%29.jpeg",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:Blue_Pond_%28234426521%29.jpeg"
   },
   {
    "id": "h-asahikawa-0",
@@ -161,7 +181,9 @@ window.VOTE_EXTRA = {
    "intro": "12月下旬–3月中旬，每日11:00/14:30兩場",
    "where": "",
    "reason": "",
-   "status": "seed"
+   "status": "seed",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Walking_Ohsama-Penguin_at_Asahiyama_Zoo.JPG/330px-Walking_Ohsama-Penguin_at_Asahiyama_Zoo.JPG",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:Walking_Ohsama-Penguin_at_Asahiyama_Zoo.JPG"
   },
   {
    "id": "h-asahikawa-1",
@@ -173,7 +195,9 @@ window.VOTE_EXTRA = {
    "intro": "青葉/山頭火系＋清酒試飲",
    "where": "",
    "reason": "",
-   "status": "seed"
+   "status": "seed",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Asahikawara-menmura.jpg/330px-Asahikawara-menmura.jpg",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:Asahikawara-menmura.jpg"
   },
   {
    "id": "h-noboribetsu-0",
@@ -185,7 +209,9 @@ window.VOTE_EXTRA = {
    "intro": "02/19退房後北上中繼，雪見露天＋溫泉",
    "where": "",
    "reason": "",
-   "status": "seed"
+   "status": "seed",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Jigokudani_%28Hell_Valley%29%2C_Noboribetsu_Onsen%2C_Hokkaido%2C_April_2023_10.jpg/330px-Jigokudani_%28Hell_Valley%29%2C_Noboribetsu_Onsen%2C_Hokkaido%2C_April_2023_10.jpg",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:Jigokudani_%28Hell_Valley%29%2C_Noboribetsu_Onsen%2C_Hokkaido%2C_April_2023_10.jpg"
   },
   {
    "id": "h-noboribetsu-1",
@@ -197,7 +223,9 @@ window.VOTE_EXTRA = {
    "intro": "冰濤祭通常1–2月，2027檔期待查，回札幌順路",
    "where": "",
    "reason": "",
-   "status": "seed"
+   "status": "seed",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A%EF%BC%88Lake_Shikotsu_Ice_Festival%EF%BC%89_-_panoramio.jpg/330px-%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A%EF%BC%88Lake_Shikotsu_Ice_Festival%EF%BC%89_-_panoramio.jpg",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A%EF%BC%88Lake_Shikotsu_Ice_Festival%EF%BC%89_-_panoramio.jpg"
   },
   {
    "id": "h-souv-0",
@@ -209,7 +237,9 @@ window.VOTE_EXTRA = {
    "intro": "定番，機場/市區皆有",
    "where": "",
    "reason": "",
-   "status": "seed"
+   "status": "seed",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Shiroi_koibito.jpg/330px-Shiroi_koibito.jpg",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:Shiroi_koibito.jpg"
   },
   {
    "id": "h-souv-1",
@@ -221,7 +251,9 @@ window.VOTE_EXTRA = {
    "intro": "小樽堺町本店限定包裝多",
    "where": "",
    "reason": "",
-   "status": "seed"
+   "status": "seed",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Rokkatei-Sapporo.jpg/330px-Rokkatei-Sapporo.jpg",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:Rokkatei-Sapporo.jpg"
   },
   {
    "id": "h-souv-2",
@@ -233,7 +265,9 @@ window.VOTE_EXTRA = {
    "intro": "需冷藏，新千歲機場大量補貨點",
    "where": "",
    "reason": "",
-   "status": "seed"
+   "status": "seed",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Royce_chocolate.jpg/330px-Royce_chocolate.jpg",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:Royce_chocolate.jpg"
   },
   {
    "id": "h-souv-3",
@@ -245,7 +279,9 @@ window.VOTE_EXTRA = {
    "intro": "柳月定番，送禮好用",
    "where": "",
    "reason": "",
-   "status": "seed"
+   "status": "seed",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Ryugetsu_Sanpouroku_.jpg/330px-Ryugetsu_Sanpouroku_.jpg",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:Ryugetsu_Sanpouroku_.jpg"
   },
   {
    "id": "r-tomamu-0",
@@ -257,7 +293,10 @@ window.VOTE_EXTRA = {
    "intro": "只在冬天晚上出現的冰屋小鎮，有冰之教堂、冰滑梯。住 RISONARE 免費進場；去年營業 12/10–3/14、17:00–22:00，2027 年待公布。",
    "where": "星野度假村",
    "reason": "",
-   "status": "seed"
+   "status": "seed",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Risonare_and_Hoshino_Tomamu.jpg/330px-Risonare_and_Hoshino_Tomamu.jpg",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:Risonare_and_Hoshino_Tomamu.jpg",
+   "imgNote": "示意"
   },
   {
    "id": "r-tomamu-1",
@@ -270,9 +309,8 @@ window.VOTE_EXTRA = {
    "where": "Tomamu 山頂",
    "reason": "",
    "status": "seed",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Tomamu_ski_resort_01.jpg/330px-Tomamu_ski_resort_01.jpg",
-   "imgSrc": "https://commons.wikimedia.org/wiki/File:Tomamu_ski_resort_01.jpg",
-   "imgNote": "示意"
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/%E9%9B%B2%E6%B5%B7%E3%83%86%E3%83%A9%E3%82%B9_2014-03-01_21-09.jpg/330px-%E9%9B%B2%E6%B5%B7%E3%83%86%E3%83%A9%E3%82%B9_2014-03-01_21-09.jpg",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:%E9%9B%B2%E6%B5%B7%E3%83%86%E3%83%A9%E3%82%B9_2014-03-01_21-09.jpg"
   },
   {
    "id": "r-tomamu-2",
@@ -340,7 +378,9 @@ window.VOTE_EXTRA = {
    "intro": "小樽車站旁的小市場，海鮮丼和烤螃蟹，早上去比較不用排。",
    "where": "小樽車站旁",
    "reason": "",
-   "status": "seed"
+   "status": "seed",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/%E4%B8%89%E8%A7%92%E5%B8%82%E5%A0%B4%2C_%E5%B0%8F%E6%A8%BD%2C_%E5%8C%97%E6%B5%B7%E9%81%93%2C_%E6%97%A5%E6%9C%AC%2C_Otaru%2C_Hokkaido%2C_Japan%2C_%E3%81%8A%E3%81%9F%E3%82%8B%E3%81%97%2C_%E3%81%BB%E3%81%A3%E3%81%8B%E3%81%84%E3%81%A9%E3%81%86%2C_%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93%2C_%E3%81%AB%E3%81%BB%E3%82%93_%2847763328802%29.jpg/330px-%E4%B8%89%E8%A7%92%E5%B8%82%E5%A0%B4%2C_%E5%B0%8F%E6%A8%BD%2C_%E5%8C%97%E6%B5%B7%E9%81%93%2C_%E6%97%A5%E6%9C%AC%2C_Otaru%2C_Hokkaido%2C_Japan%2C_%E3%81%8A%E3%81%9F%E3%82%8B%E3%81%97%2C_%E3%81%BB%E3%81%A3%E3%81%8B%E3%81%84%E3%81%A9%E3%81%86%2C_%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93%2C_%E3%81%AB%E3%81%BB%E3%82%93_%2847763328802%29.jpg",
+   "imgSrc": "https://commons.wikimedia.org/wiki/File:%E4%B8%89%E8%A7%92%E5%B8%82%E5%A0%B4%2C_%E5%B0%8F%E6%A8%BD%2C_%E5%8C%97%E6%B5%B7%E9%81%93%2C_%E6%97%A5%E6%9C%AC%2C_Otaru%2C_Hokkaido%2C_Japan%2C_%E3%81%8A%E3%81%9F%E3%82%8B%E3%81%97%2C_%E3%81%BB%E3%81%A3%E3%81%8B%E3%81%84%E3%81%A9%E3%81%86%2C_%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93%2C_%E3%81%AB%E3%81%BB%E3%82%93_%2847763328802%29.jpg"
   },
   {
    "id": "r-furano-0",
