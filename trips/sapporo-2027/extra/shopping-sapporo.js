@@ -7,8 +7,8 @@
   "use strict";
   var API = "⟪data.api⟫shopping.json";
   var VOTES = "⟪data.api⟫votes.json";
-  var P = "⟪ls⟫";
-  var NAME_KEY = "discuss_name_v1", NAMES_KEY = "discuss_names_v1";
+  var P = "hokkaido-2027:"; // 和北海道站同一組手機資料，搬站後清單還在
+  var NAME_KEY = "hokkaido_name_v1", NAMES_KEY = "hokkaido_names_v1";
   var LS_LIST = P + "shop_list_v1:", LS_DIRTY = P + "shop_dirty_v1:", LS_CLOUD = P + "shop_names_v1";
   var LS_TWD = P + "shop_twd_v1", LS_RATE = P + "shop_rate_v1", LS_RATE_MINE = P + "shop_rate_mine_v1", LS_OK = P + "shop_ok_v1", LS_ONLY = P + "shop_only_todo_v1";
   var OKI = "../okinawa-2026/";

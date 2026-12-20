@@ -4,24 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>我的採買・⟪app.shortName⟫</title>
-<meta name="theme-color" content="⟪app.color⟫">
+<meta name="theme-color" content="#0c2a43">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="naha.css?v=20261221-shop">
 <style>
 /* 採買頁：排行沿用沖繩版樣式（naha.css），清單是這頁自己的 */
-body{background:#f2f5f8;color:#1f2d3a;margin:0;font-family:-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+body{background:#fbf8f2;color:#1f2d3a;margin:0;font-family:-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
 .topbar{background:#fff;border-bottom:1px solid #d9e2ea;padding:10px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20}
 .topbar a{color:#10293f;text-decoration:none;font-weight:700}
 .topbar .who{margin-left:auto;border:1px solid #d8e0ea;background:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:13.5px;color:#10293f;cursor:pointer}
 .topbar .sync{font-size:12px;color:#5b6b7c;background:none;border:0;padding:0;font-family:inherit}
 .topbar .sync.err{color:#b45309;text-decoration:underline;cursor:pointer}
-.hero{background:linear-gradient(135deg,#0e3a5d,#146b8c);color:#fff;padding:16px 16px 0}
+.hero{background:#0c2a43;color:#fff;padding:16px 16px 0;border-bottom:3px solid #d6a85a}
+.hero .eb{font-size:11px;letter-spacing:.16em;color:#d6a85a;font-weight:700}
 .hero h1{font-size:21px;margin:0}
 .hero p{font-size:13px;opacity:.92;margin:2px 0 0}
 .tabs{display:flex;gap:4px;margin-top:12px}
 .tabs button{flex:1;border:0;border-radius:12px 12px 0 0;padding:10px 6px;font:inherit;font-size:15px;font-weight:800;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
-.tabs button[aria-selected="true"]{background:#f2f5f8;color:#10293f}
-.tabs .n{display:inline-block;min-width:20px;margin-left:4px;padding:0 6px;border-radius:999px;background:#e05307;color:#fff;font-size:12px;line-height:20px}
+.tabs button[aria-selected="true"]{background:#fbf8f2;color:#10293f}
+.tabs .n{display:inline-block;min-width:20px;margin-left:4px;padding:0 6px;border-radius:999px;background:#d6a85a;color:#0c2a43!important;color:#fff;font-size:12px;line-height:20px}
 .tabs .n:empty{display:none}
 .wrap{max-width:760px;margin:0 auto;padding:10px 12px 90px}
 .box{background:#fff;border:1px solid #d9e2ea;border-radius:14px;padding:12px 14px;margin:10px 0}
@@ -107,6 +108,7 @@ label.f{color:#c9d6e2}
 <body>
 <div class="topbar"><a href="index.html">‹ 首頁</a><button type="button" id="sync" class="sync" aria-live="polite"></button><button type="button" class="who" id="who">👤 選名字</button></div>
 <div class="hero">
+<div class="eb">HOKKAIDO・採買</div>
 <h1>🎁 我的採買</h1>
 <p>從推薦排行挑，或自己記一筆。用同一個名字，換手機也看得到。</p>
 <div class="tabs" role="tablist">
@@ -119,7 +121,7 @@ label.f{color:#c9d6e2}
 <section id="pane-list" role="tabpanel" aria-labelledby="tab-list">
 <div class="box gate" id="gate" hidden>
 <h2 style="font-size:17px;margin:0 0 4px">你是哪一位？</h2>
-<p class="muted">選自己的名字，清單會跟著這個名字同步。和投票板、分帳用同一個名字。</p>
+<p class="muted">選自己的名字，清單會跟著這個名字同步。和討論區、分帳用同一個名字。</p>
 <div class="chips" id="gateNames"></div>
 <div class="row"><input type="text" id="gateInput" maxlength="12" placeholder="或輸入名字" aria-label="輸入名字"><button class="btn pri" type="button" id="gateOk" style="flex:0 0 auto">確定</button></div>
 <div class="err" id="gateErr"></div>
