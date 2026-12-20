@@ -19,7 +19,16 @@
   var R = OkinawaShoppingRanks;
   R.groups.forEach(function (g) {
     if (HIDE[g.id]) { g.hidden = true; return; }
-    ["video", "taiwan"].forEach(function (s) { if (Array.isArray(g[s])) g[s] = g[s].filter(function (e) { return !LOCAL.test(e.join(" ")); }); });
+    ["video", "taiwan"].forEach(function (s) {
+      if (!Array.isArray(g[s])) return;
+      g[s] = g[s].filter(function (e) {
+        if (LOCAL.test(e.join(" "))) return false;
+        // 沖繩在地頻道介紹的多半是沖繩限定款
+        if (s === "video") { try { var v = R.youtube(e[1], e[2]); if (v && LOCAL.test(String(v.author || ""))) return false; } catch (x) {} }
+        return true;
+      });
+    });
+    if (g.id === "goods") g.focus = "3COINS 等全日本都有的輕便旅行用品";
   });
   var groupOf = new Map(); // 排行品名 → 分類
   R.groups.forEach(function (g) { if (g.hidden) return; ["video", "taiwan"].forEach(function (s) { (g[s] || []).forEach(function (e) { if (!groupOf.has(e[0])) groupOf.set(e[0], g.group); }); }); });
