@@ -1,5 +1,6 @@
 {
   "id": "okinawa-2026",
+  "skipEngine": ["vote.html", "vote.js"],
   "features": {
     "shopping": true,
     "guidePages": true,
