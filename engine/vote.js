@@ -339,7 +339,8 @@
       if (open) {
         det = '<div class="det" id="det-' + esc(p.id) + '">' + (p.intro ? "<p>" + esc(p.intro) + "</p>" : "") +
           '<p class="sub">' + (p.by ? esc(p.by) + " 提議" : "") + (n ? "・" + vs.map(esc).join("、") + " 投了" : "") + "</p>" +
-          '<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.title + " " + (p.where || cfg.mapHint || "")) + '">在地圖上看</a></div>';
+          '<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.title + " " + (p.where || cfg.mapHint || "")) + '">在地圖上看</a>' +
+          (p.img && p.imgSrc ? '<p class="credit">' + (p.imgNote ? "照片為" + esc(p.imgNote) + "・" : "照片：") + '<a target="_blank" rel="noopener" href="' + esc(p.imgSrc) + '">Wikimedia Commons（作者與授權）</a></p>' : "") + "</div>";
       }
       return '<li class="row' + (open ? " open" : "") + '" data-id="' + esc(p.id) + '">' +
         '<span class="th k-' + kind + '">' + th + "</span>" +
