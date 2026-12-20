@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的採買・⟪app.shortName⟫</title>
+<meta name="theme-color" content="⟪app.color⟫">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="naha.css?v=20261221-shop">
+<style>
+/* 採買頁：排行沿用沖繩版樣式（naha.css），清單是這頁自己的 */
+body{background:#f2f5f8;color:#1f2d3a;margin:0;font-family:-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+.topbar{background:#fff;border-bottom:1px solid #d9e2ea;padding:10px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20}
+.topbar a{color:#10293f;text-decoration:none;font-weight:700}
+.topbar .who{margin-left:auto;border:1px solid #d8e0ea;background:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:13.5px;color:#10293f;cursor:pointer}
+.topbar .sync{font-size:12px;color:#5b6b7c;background:none;border:0;padding:0;font-family:inherit}
+.topbar .sync.err{color:#b45309;text-decoration:underline;cursor:pointer}
+.hero{background:linear-gradient(135deg,#0e3a5d,#146b8c);color:#fff;padding:16px 16px 0}
+.hero h1{font-size:21px;margin:0}
+.hero p{font-size:13px;opacity:.92;margin:2px 0 0}
+.tabs{display:flex;gap:4px;margin-top:12px}
+.tabs button{flex:1;border:0;border-radius:12px 12px 0 0;padding:10px 6px;font:inherit;font-size:15px;font-weight:800;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
+.tabs button[aria-selected="true"]{background:#f2f5f8;color:#10293f}
+.tabs .n{display:inline-block;min-width:20px;margin-left:4px;padding:0 6px;border-radius:999px;background:#e05307;color:#fff;font-size:12px;line-height:20px}
+.tabs .n:empty{display:none}
+.wrap{max-width:760px;margin:0 auto;padding:10px 12px 90px}
+.box{background:#fff;border:1px solid #d9e2ea;border-radius:14px;padding:12px 14px;margin:10px 0}
+.muted{color:#5b6b7c;font-size:12.5px}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid #c8d3de;background:#fff;border-radius:10px;padding:7px 12px;font-size:14.5px;color:#10293f}
+.btn.pri{background:#10293f;border-color:#10293f;color:#fff;font-weight:700}
+.btn.del{color:#b91c1c;border-color:#f1c4c4}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+input[type=text],input[type=number]{width:100%;font-size:16px;padding:8px 10px;border:1px solid #c8d3de;border-radius:9px;background:#fff;color:inherit;box-sizing:border-box}
+.row{display:flex;gap:8px;align-items:flex-end}.row>*{flex:1;min-width:0}.row>.q{flex:0 0 72px}
+label.f{display:block;font-size:13px;font-weight:700;margin:8px 0 3px;color:#33475b}
+/* 總計 */
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.sum div{background:#e6eef5;border-radius:10px;padding:8px 4px}
+.sum b{display:block;font-size:17px;font-variant-numeric:tabular-nums;color:#10293f;overflow-wrap:anywhere}
+.sum span{font-size:12px;color:#5b6b7c}
+.sum .tw{display:block;font-size:11.5px;color:#146b8c;font-weight:700;line-height:1.3}
+.fx{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+.fx .tg{border:1px solid #c8d3de;background:#fff;border-radius:999px;padding:3px 11px}
+.fx .tg[aria-pressed="true"]{background:#10293f;border-color:#10293f;color:#fff;font-weight:700}
+.fx .rt{background:none;border:0;text-decoration:underline;color:#5b6b7c;padding:4px 2px}
+.fx label{display:inline-flex;align-items:center;gap:5px;margin-left:auto}
+/* 清單 */
+.grp{font-size:13px;font-weight:800;color:#146b8c;margin:14px 2px 4px;display:flex;justify-content:space-between}
+.grp small{font-weight:600;color:#5b6b7c}
+.it{display:grid;grid-template-columns:28px 56px minmax(0,1fr);gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid #eef2f5}
+.it.nophoto{grid-template-columns:28px minmax(0,1fr)}
+.it:last-child{border-bottom:0}
+.ck{width:26px;height:26px;border-radius:7px;border:2px solid #9fb3c6;display:grid;place-items:center;font-size:15px;font-weight:900;color:#fff;background:#fff;padding:0}
+.it.done .ck{background:#15803d;border-color:#15803d}
+.th{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#e6eef5;display:block}
+.nm b{display:block;font-size:15px;overflow-wrap:anywhere}
+.nm small{display:block;font-size:12.5px;color:#5b6b7c}
+.nm small .wt{color:#b45309}
+.it.done .nm b{text-decoration:line-through;color:#5b6b7c}
+.ctl{grid-column:2/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.it.nophoto .ctl{grid-column:2/-1}
+.qty{display:inline-flex;align-items:center;border:1px solid #c8d3de;border-radius:999px;overflow:hidden}
+.qty button{border:0;background:#fff;width:32px;height:30px;font-size:17px;color:#10293f}
+.qty button:disabled{color:#c2ccd6}
+.qty b{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.pr{border:0;background:#f4f7fa;border-radius:8px;padding:5px 9px;font-size:13.5px;color:#10293f;font-variant-numeric:tabular-nums}
+.pr.none{color:#146b8c;font-weight:700}
+.pr .tw{color:#146b8c;font-size:12px;margin-left:4px}
+.ed{margin-left:auto;border:1px solid #d9e2ea;background:#fff;border-radius:8px;padding:4px 9px;font-size:12.5px;color:#5b6b7c}
+.it details{grid-column:2/-1;font-size:13px}
+.it details summary{cursor:pointer;color:#146b8c;font-weight:700}
+.it details summary small{color:#5b6b7c;font-weight:400;margin-left:6px}
+.prow{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #e3e8ee}
+.prow small{display:block;color:#5b6b7c}
+.empty{text-align:center;padding:22px 8px;color:#5b6b7c}
+.empty .ico{font-size:34px}
+.empty .btn{margin-top:10px}
+/* 排行頁的加入鈕 */
+.rank-save[aria-pressed="true"]{background:#e6eef5;color:#10293f;border-color:#9fb3c6}
+.notyet{background:#fff8e1;border:1px dashed #d9b53a;border-radius:10px;padding:8px 10px;font-size:13px;margin:8px 0}
+dialog{border:0;border-radius:16px;padding:0;width:min(520px,94vw);margin:auto}
+dialog::backdrop{background:rgba(10,20,30,.45)}
+.dlg{padding:14px 16px}
+.dlg h3{font-size:18px;color:#10293f;margin:0}
+.acts{display:flex;gap:8px;margin-top:14px}.acts .sp{flex:1}
+.err{color:#b91c1c;font-size:13px;min-height:18px;margin-top:4px}
+.gate .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1px solid #c8d3de;background:#fff;border-radius:999px;padding:5px 12px;font-size:14px}
+.fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:15;border-radius:999px;padding:12px 18px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:16px}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#10293f;color:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;z-index:30;max-width:calc(100% - 32px);text-align:center}
+#toast:empty{display:none}
+@media (prefers-color-scheme:dark){
+body{background:#0c1a2a;color:#eaf1f8}
+.topbar,.box,dialog,.btn,.chip,.fx .tg,input[type=text],input[type=number],.ck,.ed,.qty button,.pr{background:#132a42;border-color:rgba(255,255,255,.16);color:#eaf1f8}
+.topbar a,.topbar .who,.sum b{color:#eaf1f8}.topbar .who{background:#132a42}
+.tabs button[aria-selected="true"]{background:#0c1a2a;color:#eaf1f8}
+.sum div{background:#1b3550}
+.btn.pri,.fx .tg[aria-pressed="true"]{background:#eaf1f8;color:#0c1a2a}
+.it{border-color:rgba(255,255,255,.08)}
+.muted,.nm small,.sum span{color:#a9bccd}
+label.f{color:#c9d6e2}
+.notyet{background:#2b2414;border-color:#5c4a22}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">‹ 首頁</a><button type="button" id="sync" class="sync" aria-live="polite"></button><button type="button" class="who" id="who">👤 選名字</button></div>
+<div class="hero">
+<h1>🎁 我的採買</h1>
+<p>從推薦排行挑，或自己記一筆。用同一個名字，換手機也看得到。</p>
+<div class="tabs" role="tablist">
+<button type="button" role="tab" id="tab-list" aria-controls="pane-list" aria-selected="true">我的清單<span class="n" id="todoN"></span></button>
+<button type="button" role="tab" id="tab-ranks" aria-controls="ranks" aria-selected="false">推薦排行</button>
+</div>
+</div>
+
+<div class="wrap">
+<section id="pane-list" role="tabpanel" aria-labelledby="tab-list">
+<div class="box gate" id="gate" hidden>
+<h2 style="font-size:17px;margin:0 0 4px">你是哪一位？</h2>
+<p class="muted">選自己的名字，清單會跟著這個名字同步。和投票板、分帳用同一個名字。</p>
+<div class="chips" id="gateNames"></div>
+<div class="row"><input type="text" id="gateInput" maxlength="12" placeholder="或輸入名字" aria-label="輸入名字"><button class="btn pri" type="button" id="gateOk" style="flex:0 0 auto">確定</button></div>
+<div class="err" id="gateErr"></div>
+</div>
+<div id="listMain" hidden>
+<div class="box">
+<div class="sum" id="sum"></div>
+<div class="fx" id="fx"></div>
+</div>
+<div class="box"><div id="list"></div></div>
+</div>
+<p class="muted" style="text-align:center">清單存在全團共用的資料區（和沖繩那份分開），沒網路時先存在這支手機，連上會自動送出。</p>
+</section>
+
+<section id="ranks" class="ranks-page" role="tabpanel" aria-labelledby="tab-ranks" hidden>
+<div class="notyet">北海道伴手禮和酒類的排行還在整理，先放全日本都買得到的六類。</div>
+<div class="rank-panel">
+<p class="rank-step">① 想買什麼</p>
+<div class="filters rank-groups" id="rank-groups" role="group" aria-label="商品分類"></div>
+<p class="rank-step">② 看誰的推薦</p>
+<div class="filters rank-sources" id="rank-sources" role="group" aria-label="榜單來源">
+<button type="button" data-source="video" aria-pressed="true">YouTuber 推薦</button>
+<button type="button" data-source="taiwan" aria-pressed="false">網友推薦</button>
+</div>
+</div>
+<p class="muted" id="rank-focus"></p>
+<div class="filters rank-zones" id="rank-zones" role="group" aria-label="台灣電壓分區" hidden>
+<button type="button" data-zone="direct" aria-pressed="true">✅ 可直接用<span></span></button>
+<button type="button" data-zone="check" aria-pressed="false">⚠️ 需變壓器／有疑慮<span></span></button>
+</div>
+<p class="muted rank-zone-note" id="rank-zone-note" hidden>❌ 不建議帶回；⚠️ 要接降壓器，容量須大於電器瓦數；❔ 規格查不到，買前看盒上標示。</p>
+<p id="ranks-load-status" class="muted" role="status" hidden></p>
+<ol id="rank-list" class="rank-list" aria-label="推薦排行"></ol>
+<details class="ranks-method">
+<summary>榜單怎麼整理</summary>
+<p>沿用沖繩站的排行，只留全日本藥妝店、電器行、超商和 3COINS 都買得到的品項，沖繩限定的拿掉了。YouTuber 榜依影片能否對到單品、是否有實物介紹排序；網友推薦榜採用公開的實買分享和旅遊編輯選物。名次代表瀏覽順序，價格是 2026/11 查的網路價，到店以標價為準。</p>
+</details>
+</section>
+</div>
+
+<button class="btn pri fab" type="button" id="addBtn">＋ 記一筆</button>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+<form class="dlg" id="form" method="dialog" autocomplete="off">
+<h3 id="dTitle">記一筆</h3>
+<label class="f" for="fName">買什麼</label>
+<input type="text" id="fName" maxlength="40" placeholder="例：白色戀人 24 片" required>
+<div class="row">
+<div><label class="f" for="fPrice">單價（日圓，選填）</label><input type="number" id="fPrice" inputmode="numeric" min="0" step="1"></div>
+<div class="q"><label class="f" for="fQty">數量</label><input type="number" id="fQty" inputmode="numeric" min="1" max="99" step="1" value="1"></div>
+</div>
+<label class="f" for="fWhere">在哪買（選填）</label>
+<input type="text" id="fWhere" maxlength="24" placeholder="例：新千歲機場、狸小路">
+<div class="err" id="fErr"></div>
+<div class="acts"><button class="btn del" type="button" id="fDel" hidden>刪除</button><span class="sp"></span><button class="btn" type="button" id="fCancel">取消</button><button class="btn pri" type="submit">儲存</button></div>
+</form>
+</dialog>
+
+<dialog id="rank-photo-dialog" aria-labelledby="rank-photo-title">
+<div class="dialog-heading">
+<h2 id="rank-photo-title">商品照</h2>
+<button class="quiet" type="button" data-close autofocus>關閉</button>
+</div>
+<img id="rank-photo-large" alt="">
+<p id="rank-photo-error" class="muted" role="status" hidden>暫時無法載入商品照。</p>
+<p id="rank-photo-caption" class="muted" hidden></p>
+<a id="rank-photo-source" class="text-link" target="_blank" rel="noopener" hidden>查看照片來源 ↗</a>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="trip-data.js?v=20261221-shop"></script>
+<script src="../okinawa-2026/shopping-photos.js?v=20261208-zone"></script>
+<script src="../okinawa-2026/shopping-ranks-data.js?v=20261208-zone"></script>
+<script src="../okinawa-2026/shopping-price-list.js?v=20261211-r3"></script>
+<script src="../okinawa-2026/shopping-prices.js?v=20261208-zone"></script>
+<script src="../okinawa-2026/shopping-ranks.js?v=20261208-zone"></script>
+<script src="shopping-sapporo.js?v=20261221-shop"></script>
+<script src="site-info.js?v=20261221-shop" data-ver="20261221-shop" data-anchor=".topbar" defer></script>
+<script src="site-update.js?v=20261220-upd" defer></script>
+</body>
+</html>
