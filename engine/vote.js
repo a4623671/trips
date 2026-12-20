@@ -335,10 +335,17 @@
       var th = p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : icon(kind);
       var av = vs.slice(0, 6).map(function (x) { return '<span class="av" style="--c:' + colorOf(x, names) + '">' + first(x) + "</span>"; }).join("") + (vs.length > 6 ? '<span class="av more">+' + (vs.length - 6) + "</span>" : "");
       var meta = KINDS[kind] + (BY_AREA && state.tab === "all" && areaName(p.place) ? "・" + esc(areaName(p.place)) : "") + (p.where ? "・" + esc(p.where) : "");
+      var POPW = { 3: "高", 2: "中", 1: "一般" };
+      var lv = p.pop && POPW[p.pop.lv] ? p.pop.lv : 0;
+      var badges = (lv ? '<span class="pop" aria-label="人氣' + POPW[lv] + '">人氣<span class="dots" aria-hidden="true">' +
+          [1, 2, 3].map(function (k) { return "<i" + (k <= lv ? ' class="on"' : "") + "></i>"; }).join("") + "</span>" + POPW[lv] + "</span>" : "") +
+        (p.book === "need" ? '<span class="bk need">需預約</span>' : p.book === "same" ? '<span class="bk need">當天預約</span>' : p.book === "no" ? '<span class="bk">不用預約</span>' : "");
       var det = "";
       if (open) {
         det = '<div class="det" id="det-' + esc(p.id) + '">' + (p.intro ? "<p>" + esc(p.intro) + "</p>" : "") +
           ((p.by || n) ? '<p class="sub">' + [p.by ? esc(p.by) + " 提議" : "", n ? vs.map(esc).join("、") + " 投了" : ""].filter(Boolean).join("・") + "</p>" : "") +
+          (lv ? '<p class="sub">人氣依據：' + esc(p.pop.src || "") + " " + esc(p.pop.score) + " 分・" + esc(String(p.pop.n)) + " 則評論</p>" : "") +
+          (p.bookNote ? '<p class="sub">預約：' + esc(p.bookNote) + "</p>" : "") +
           '<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.title + " " + (p.where || cfg.mapHint || "")) + '">在地圖上看</a>' +
           (p.img && p.imgSrc ? '<p class="credit">' + (p.imgNote ? "照片為" + esc(p.imgNote) + "・" : "照片：") + '<a target="_blank" rel="noopener" href="' + esc(p.imgSrc) + '">Wikimedia Commons（作者與授權）</a></p>' : "") + "</div>";
       }
@@ -347,7 +354,7 @@
           : '<span class="th k-' + kind + '">' + th + "</span>") +
         '<span class="bd"><button type="button" class="nm" data-act="open" aria-expanded="' + open + '" aria-controls="det-' + esc(p.id) + '">' +
         (rk ? '<span class="lead r' + rk + '">第 ' + rk + "</span>" : "") + "<span>" + esc(p.title) + "</span></button>" +
-        '<span class="meta">' + meta + (waiting ? '<span class="wait">待送出</span>' : "") + "</span>" +
+        '<span class="meta">' + meta + badges + (waiting ? '<span class="wait">待送出</span>' : "") + "</span>" +
         '<span class="bar" aria-hidden="true"><span style="width:' + Math.round(n / max * 100) + '%"></span></span>' +
         '<span class="who">' + av + '<span class="cnt">' + (n ? n + " 票" : "還沒人投") + "</span></span>" + det + "</span>" +
         '<button type="button" class="vb' + (on ? " on" : "") + '" data-act="vote" aria-pressed="' + on + '" aria-label="' + (on ? "取消投給" : "投給") + esc(p.title) + '">' +
