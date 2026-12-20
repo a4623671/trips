@@ -51,6 +51,16 @@ h1{font-size:26px;line-height:1.25;color:var(--navy);margin:4px 0 2px}
 .th{flex:none;width:48px;height:48px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--navy);background:#e8eef6}
 .th.k-food{background:#f4ebe2;color:#7a4a1c}.th.k-shop{background:#efeaf4;color:#4f3a78}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
+button.th.zoom{border:0;padding:0;cursor:zoom-in;font:inherit}
+button.th.zoom:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.lb{position:fixed;inset:0;z-index:30;background:rgba(12,16,24,.92);display:flex;align-items:center;justify-content:center;padding:56px 12px calc(20px + env(safe-area-inset-bottom));cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:960px;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb img{max-width:100%;max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);object-fit:contain;border-radius:6px;background:#222}
+.lb figcaption{color:#fff;text-align:center;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.lb figcaption .credit,.lb figcaption .credit a{color:rgba(255,255,255,.75)}
+.lb-x{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.lb-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .bd{flex:1;min-width:0;display:flex;flex-direction:column}
 .nm{display:flex;align-items:center;gap:6px;border:0;background:none;padding:0;text-align:left;font-size:16px;font-weight:700;line-height:1.35;min-height:24px;color:var(--ink)}
 .nm>span:last-child{overflow-wrap:anywhere}
@@ -168,7 +178,7 @@ textarea{min-height:70px;resize:vertical}
 <script>
 ⟪block:vote-config⟫</script>
 <script src="trip-data.js?v=20261215-cloud"></script>
-<script src="vote.js?v=20261221-vote4"></script>
+<script src="vote.js?v=20261221-vote5"></script>
 <script src="site-update.js?v=20261220-upd" defer></script>
 </body>
 </html>

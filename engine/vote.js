@@ -343,7 +343,8 @@
           (p.img && p.imgSrc ? '<p class="credit">' + (p.imgNote ? "照片為" + esc(p.imgNote) + "・" : "照片：") + '<a target="_blank" rel="noopener" href="' + esc(p.imgSrc) + '">Wikimedia Commons（作者與授權）</a></p>' : "") + "</div>";
       }
       return '<li class="row' + (open ? " open" : "") + '" data-id="' + esc(p.id) + '">' +
-        '<span class="th k-' + kind + '">' + th + "</span>" +
+        (p.img ? '<button type="button" class="th zoom k-' + kind + '" data-act="zoom" aria-label="放大看「' + esc(p.title) + '」的照片">' + th + "</button>"
+          : '<span class="th k-' + kind + '">' + th + "</span>") +
         '<span class="bd"><button type="button" class="nm" data-act="open" aria-expanded="' + open + '" aria-controls="det-' + esc(p.id) + '">' +
         (rk ? '<span class="lead r' + rk + '">第 ' + rk + "</span>" : "") + "<span>" + esc(p.title) + "</span></button>" +
         '<span class="meta">' + meta + (waiting ? '<span class="wait">待送出</span>' : "") + "</span>" +
@@ -352,6 +353,51 @@
         '<button type="button" class="vb' + (on ? " on" : "") + '" data-act="vote" aria-pressed="' + on + '" aria-label="' + (on ? "取消投給" : "投給") + esc(p.title) + '">' +
         '<span class="mk" aria-hidden="true">' + (on ? "✓" : "＋") + "</span><span>" + (on ? "已投" : "投票") + "</span></button></li>";
     }).join("");
+  }
+
+  /* 點小圖放大：先用小圖墊著，大圖載好再換；大圖沒有就留小圖 */
+  var lbBack = null;
+  function bigOf(url) { return String(url || "").replace(/\/330px-/, "/960px-"); }
+  function openZoom(id, from) {
+    var p = view().list.filter(function (x) { return x.id === id; })[0];
+    if (!p || !p.img) return;
+    var lb = $("lightbox");
+    if (!lb) {
+      lb = document.createElement("div");
+      lb.id = "lightbox"; lb.className = "lb"; lb.hidden = true;
+      lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
+      lb.innerHTML = '<button type="button" class="lb-x" data-lb-close aria-label="關閉照片">×</button>' +
+        '<figure><img alt=""><figcaption><b></b><span class="credit"></span></figcaption></figure>';
+      document.body.appendChild(lb);
+    }
+    var img = lb.querySelector("img"), big = bigOf(p.img);
+    img.src = p.img; img.alt = p.title;
+    if (big !== p.img) {
+      var pre = new Image();
+      pre.referrerPolicy = "no-referrer";
+      pre.onload = function () { if (img.getAttribute("data-for") === id) img.src = big; };
+      pre.src = big;
+    }
+    img.setAttribute("data-for", id);
+    img.referrerPolicy = "no-referrer";
+    lb.setAttribute("aria-label", p.title + " 的照片");
+    lb.querySelector("b").textContent = p.title;
+    lb.querySelector(".credit").innerHTML = p.imgSrc ? (p.imgNote ? "照片為" + esc(p.imgNote) + "・" : "照片：") +
+      '<a target="_blank" rel="noopener" href="' + esc(p.imgSrc) + '">Wikimedia Commons（作者與授權）</a>' : "";
+    lbBack = from || null;
+    lb.hidden = false;
+    document.body.classList.add("sheet-open");
+    lb.querySelector(".lb-x").focus();
+  }
+  function closeZoom() {
+    var lb = $("lightbox");
+    if (!lb || lb.hidden) return false;
+    lb.hidden = true;
+    lb.querySelector("img").removeAttribute("data-for");
+    document.body.classList.remove("sheet-open");
+    if (lbBack && document.contains(lbBack)) lbBack.focus();
+    lbBack = null;
+    return true;
   }
 
   var toastT = 0;
@@ -453,6 +499,8 @@
     importLegacy();
     render();
     document.addEventListener("click", function (e) {
+      var lb = $("lightbox");
+      if (lb && !lb.hidden && lb.contains(e.target)) { if (!e.target.closest("a")) closeZoom(); return; }
       var t = e.target.closest("[data-tab],[data-act],[data-name],#retry,#who,[data-close],#pKinds button,#pAreas button");
       if (!t) { if (e.target.classList && e.target.classList.contains("sheet")) closeSheet(e.target.id); return; }
       if (t.hasAttribute("data-tab")) { state.tab = t.getAttribute("data-tab"); state.open = null; state.keep = null; render(); return; }
@@ -463,6 +511,7 @@
       if (t.parentNode && t.parentNode.id === "pKinds") { setKind(t.getAttribute("data-k")); return; }
       if (t.parentNode && t.parentNode.id === "pAreas") { setArea(t.getAttribute("data-a")); return; }
       var act = t.getAttribute("data-act"), row = t.closest("[data-id]"), id = row && row.getAttribute("data-id");
+      if (act === "zoom" && id) { openZoom(id, t); return; }
       if (act === "vote" && id) vote(id);
       else if (act === "open" && id) { state.open = state.open === id ? null : id; render(); var b = document.querySelector('[data-id="' + id + '"] .nm'); if (b) b.focus(); }
       else if (act === "propose") openPropose();
@@ -471,6 +520,7 @@
     $("propForm").addEventListener("submit", submitPropose);
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
+      if (closeZoom()) return;
       ["nameSheet", "propSheet"].forEach(function (id) { if (!$(id).hidden) closeSheet(id); });
     });
     window.addEventListener("online", function () { flush(); });
