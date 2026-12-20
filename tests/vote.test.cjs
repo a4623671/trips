@@ -52,3 +52,29 @@ test("提議：格式和沖繩相同、只接在最後一筆後面、同名不�
   assert.equal(r.list.length, remote.length + 1);
   assert.equal(V.appendProposal(r.list, { ...p, id: "pzz" }).added, false, "同名不再加");
 });
+
+test("同一支手機幫不同人投：待送出的票分開記", { skip }, () => {
+  const pend = {};
+  pend[V.pendKey("p1", "帆")] = { id: "p1", name: "帆", on: true };
+  pend[V.pendKey("p1", "年")] = { id: "p1", name: "年", on: true };
+  assert.deepEqual(V.withPending({ p1: ["瑜"] }, pend), { p1: ["瑜", "帆", "年"] });
+});
+
+test("舊版只存在手機的票：只補送認得的候選、伺服器已有的不重送", { skip }, () => {
+  const legacy = { "h-sapporo-0": ["帆", "年"], "h-otaru-1": ["帆"], "old-x": ["帆"] };
+  const out = V.legacyPending(legacy, { "h-sapporo-0": ["年"] }, ["h-sapporo-0", "h-otaru-1"]);
+  assert.deepEqual(Object.values(out).map(p => p.id + p.name).sort(), ["h-otaru-1帆", "h-sapporo-0帆"]);
+});
+
+test("起始候選＋提議合併，同 id 以提議的為準；前三名同票同名次", { skip }, () => {
+  const list = V.mergeSeed([{ id: "a", title: "A" }, { id: "b", title: "B" }], [{ id: "b", title: "B2" }, { id: "c", title: "C" }]);
+  assert.deepEqual(list.map(p => p.title).sort(), ["A", "B2", "C"]);
+  const top = V.podium([{ id: "a", ts: "1" }, { id: "b", ts: "2" }, { id: "c", ts: "3" }, { id: "d", ts: "4" }, { id: "e", ts: "5" }],
+    { a: [1, 2], b: [1, 2], c: [1], d: [1] });
+  assert.deepEqual(top, { a: 1, b: 1, c: 3, d: 3 });
+});
+
+test("提議可以指定地區", { skip }, () => {
+  assert.equal(V.makeProposal({ title: "x", place: "otaru" }, "帆", "sapporo-2027").place, "otaru");
+  assert.equal(V.makeProposal({ title: "x" }, "帆", "sapporo-2027").place, "sapporo-2027");
+});

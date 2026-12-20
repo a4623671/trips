@@ -56,6 +56,7 @@ h1{font-size:26px;line-height:1.25;color:var(--navy);margin:4px 0 2px}
 .nm>span:last-child{overflow-wrap:anywhere}
 .nm:hover>span:last-child{text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:3px}
 .lead{flex:none;font-size:11px;font-weight:800;color:#fff;background:var(--red);border-radius:4px;padding:1px 6px}
+.lead.r2,.lead.r3{background:#e8eef6;color:var(--navy)}
 .meta{font-size:12.5px;color:var(--muted);margin-top:1px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .wait{font-size:11px;font-weight:700;color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:4px;padding:0 5px}
 .bar{display:block;height:4px;background:var(--track);border-radius:2px;margin:8px 0 6px;overflow:hidden}
@@ -99,6 +100,9 @@ input[type=text],textarea{width:100%;font-size:16px;padding:10px 12px;border:1.5
 input[type=text]:focus,textarea:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px rgba(29,53,87,.15)}
 textarea{min-height:70px;resize:vertical}
 #pKinds{display:flex;gap:8px}
+#pAreas{display:flex;flex-wrap:wrap;gap:8px}
+#pAreas button{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line2);background:var(--card);font-size:14px;font-weight:700}
+#pAreas button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 #pKinds button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line2);background:var(--card);font-size:15px;font-weight:700}
 #pKinds button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .err{color:var(--red);font-size:13.5px;margin-top:8px}
@@ -145,6 +149,8 @@ textarea{min-height:70px;resize:vertical}
     <p class="hint">加進來後大家都看得到，也會先幫你投一票。</p>
     <label for="pTitle">地點名稱</label>
     <input type="text" id="pTitle" maxlength="40" required placeholder="例如：二条市場 海鮮丼">
+    <div id="pAreaWrap" hidden><label id="pAreaL">地區</label>
+    <div id="pAreas" class="seg" role="group" aria-labelledby="pAreaL"></div></div>
     <label id="pKindL">類型</label>
     <div id="pKinds" role="group" aria-labelledby="pKindL"><button type="button" data-k="food" aria-pressed="true">吃</button><button type="button" data-k="spot" aria-pressed="false">玩</button><button type="button" data-k="shop" aria-pressed="false">買</button></div>
     <label for="pWhere">在哪裡 <small>（選填）</small></label>
@@ -157,8 +163,10 @@ textarea{min-height:70px;resize:vertical}
 </div>
 
 <script>window.VOTE_CFG={ls:"⟪ls⟫",api:"⟪data.api⟫",raw:"⟪data.rawBase⟫",place:"⟪id⟫",mapHint:"⟪itin.filePrefix⟫"};</script>
+<script>
+⟪block:vote-config⟫</script>
 <script src="trip-data.js?v=20261215-cloud"></script>
-<script src="vote.js?v=20261221-vote1"></script>
+<script src="vote.js?v=20261221-vote2"></script>
 <script src="site-update.js?v=20261220-upd" defer></script>
 </body>
 </html>

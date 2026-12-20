@@ -25,14 +25,49 @@
     return out;
   }
 
-  // 手機上還沒送出的投票（{id: {name, on}}）疊到伺服器的 votes 上
+  // 手機上還沒送出的投票疊到伺服器的 votes 上。
+  // 每筆 {id, name, on}，鍵是「id + 換行 + 名字」（同一支手機可能幫好幾個人投）；舊格式鍵是 id、值 {name, on}
+  function pendKey(id, name) { return id + "\n" + name; }
   function withPending(votes, pending) {
     var v = votes || {};
-    Object.keys(pending || {}).forEach(function (id) {
-      var p = pending[id];
-      if (p && p.name) v = applyVote(v, id, p.name, !!p.on);
+    Object.keys(pending || {}).forEach(function (k) {
+      var p = pending[k];
+      if (p && p.name) v = applyVote(v, p.id || k, p.name, !!p.on);
     });
     return v;
+  }
+
+  // 舊版只存在手機的票（{id: [名字…]}）變成待送出的票；已在伺服器上的不重送
+  function legacyPending(legacy, server, known) {
+    var out = {};
+    Object.keys(legacy || {}).forEach(function (id) {
+      if (known && known.indexOf(id) < 0) return;
+      (Array.isArray(legacy[id]) ? legacy[id] : []).forEach(function (n) {
+        n = cleanName(n);
+        if (n && ((server || {})[id] || []).indexOf(n) < 0) out[pendKey(id, n)] = { id: id, name: n, on: true };
+      });
+    });
+    return out;
+  }
+
+  // 寫在網站裡的起始候選＋大家提議的（同 id 以提議的為準）
+  function mergeSeed(seed, props) {
+    var list = Array.isArray(props) ? props.slice() : [];
+    var ids = {}; list.forEach(function (p) { if (p) ids[p.id] = 1; });
+    (Array.isArray(seed) ? seed : []).forEach(function (p) { if (p && !ids[p.id]) list.push(p); });
+    return list;
+  }
+
+  // 前三名（同票同名次）：{id: 1|2|3}
+  function podium(list, votes) {
+    var out = {}, rank = 0, last = -1, seen = 0;
+    ranked(list, votes).forEach(function (p) {
+      var n = ((votes || {})[p.id] || []).length; seen++;
+      if (!n) return;
+      if (n !== last) { rank = seen; last = n; }
+      if (rank <= 3) out[p.id] = rank;
+    });
+    return out;
   }
 
   function visibleProposals(list) {
@@ -50,6 +85,7 @@
   }
 
   function makeProposal(fields, by, place, now, rand) {
+    if (fields.place) place = fields.place;
     var title = String(fields.title || "").trim().slice(0, 40);
     if (!title) throw new Error("請寫地點名稱");
     var kind = KINDS[fields.kind] ? fields.kind : "spot";
@@ -75,16 +111,23 @@
     return { list: list, added: !dup };
   }
 
-  var api = { KINDS: KINDS, cleanName: cleanName, applyVote: applyVote, withPending: withPending,
+  var api = { KINDS: KINDS, cleanName: cleanName, applyVote: applyVote, withPending: withPending, pendKey: pendKey,
+    legacyPending: legacyPending, mergeSeed: mergeSeed, podium: podium,
     visibleProposals: visibleProposals, ranked: ranked, makeProposal: makeProposal, appendProposal: appendProposal };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   window.VoteBoard = api;
 
   /* ---------- 頁面 ---------- */
 
-  var cfg = window.VOTE_CFG || {};
+  var cfg = Object.assign({}, window.VOTE_CFG || {}, window.VOTE_EXTRA || {}); // VOTE_EXTRA：每趟自己的分頁和起始候選
   var LS = cfg.ls || "";
-  var NAME_KEY = "discuss_name_v1", NAMES_KEY = "discuss_names_v1"; // 和分帳、沖繩討論區共用，換行程不用重填名字
+  // 名字預設和分帳、沖繩討論區共用；北海道站用它原本的名字鍵，舊使用者不用重填
+  var NAME_KEY = cfg.nameKey || "discuss_name_v1", NAMES_KEY = cfg.namesKey || "discuss_names_v1";
+  // 分頁：有 cfg.tabs 就照地區（proposal.place）分，沒有就照吃／玩／買分
+  var TABS = cfg.tabs && cfg.tabs.length ? [["all", "全部"]].concat(cfg.tabs) : [["all", "全部"], ["food", "吃"], ["spot", "玩"], ["shop", "買"]];
+  var BY_AREA = !!(cfg.tabs && cfg.tabs.length);
+  function groupOf(p) { return BY_AREA ? p.place : (KINDS[p.kind] ? p.kind : "spot"); }
+  function areaName(k) { var t = TABS.filter(function (x) { return x[0] === k; })[0]; return t ? t[1] : ""; }
   var K_PROPS = LS + "vote_props_v1", K_VOTES = LS + "vote_votes_v1", K_PEND = LS + "vote_pending_v1",
     K_PEND_P = LS + "vote_pending_props_v1", K_OK = LS + "vote_ok_v1";
   var PAL = ["#1d3557", "#b8432f", "#2f7a5b", "#8a5a00", "#6b4fa0", "#27819a", "#a3305f", "#5b7a19"];
@@ -198,9 +241,9 @@
 
   function view() {
     var votes = withPending(state.votes, state.pending);
-    var list = visibleProposals(state.props.concat(state.pendProps.filter(function (p) {
+    var list = visibleProposals(mergeSeed(cfg.seed, state.props.concat(state.pendProps.filter(function (p) {
       return !state.props.some(function (x) { return x.id === p.id; });
-    })));
+    }))));
     return { votes: votes, list: list };
   }
   function colorOf(n, names) { var i = names.indexOf(n); return PAL[(i < 0 ? 0 : i) % PAL.length]; }
@@ -233,11 +276,10 @@
     who.setAttribute("aria-label", name ? "用「" + name + "」投票，按此換人" : "還沒選名字，按此選");
 
     // 分類
-    var counts = { all: v.list.length, food: 0, spot: 0, shop: 0 };
-    v.list.forEach(function (p) { counts[KINDS[p.kind] ? p.kind : "spot"]++; });
-    var tabs = [["all", "全部"], ["food", "吃"], ["spot", "玩"], ["shop", "買"]];
-    $("tabs").innerHTML = tabs.map(function (t) {
-      return '<button type="button" class="tab" data-tab="' + t[0] + '" aria-pressed="' + (state.tab === t[0]) + '">' + t[1] + ' <span class="n">' + counts[t[0]] + "</span></button>";
+    var counts = { all: v.list.length };
+    v.list.forEach(function (p) { var g = groupOf(p); counts[g] = (counts[g] || 0) + 1; });
+    $("tabs").innerHTML = TABS.map(function (t) {
+      return '<button type="button" class="tab" data-tab="' + t[0] + '" aria-pressed="' + (state.tab === t[0]) + '">' + t[1] + ' <span class="n">' + (counts[t[0]] || 0) + "</span></button>";
     }).join("");
 
     // 同步狀態
@@ -268,7 +310,7 @@
       return;
     }
     box.removeAttribute("aria-busy");
-    var shown = ranked(v.list.filter(function (p) { return state.tab === "all" || (KINDS[p.kind] ? p.kind : "spot") === state.tab; }), v.votes);
+    var shown = ranked(v.list.filter(function (p) { return state.tab === "all" || groupOf(p) === state.tab; }), v.votes);
     // 剛按的那一項不要從手指底下跳走：投票時維持原本順序，重新載入或換分類時才重排
     if (state.keep) {
       var at = {}; state.keep.forEach(function (id, i) { at[id] = i; });
@@ -281,17 +323,18 @@
         '<button type="button" class="pri" data-act="propose">' + (v.list.length ? "提議一個" : "提議第一個地點") + "</button></li>";
       return;
     }
+    var top = podium(shown, v.votes);
     var max = 1;
     v.list.forEach(function (p) { max = Math.max(max, (v.votes[p.id] || []).length); });
     box.innerHTML = shown.map(function (p, i) {
       var vs = v.votes[p.id] || [], on = !!name && vs.indexOf(name) >= 0, n = vs.length;
       var kind = KINDS[p.kind] ? p.kind : "spot";
-      var lead = i === 0 && n > 0 && state.tab === "all" && !(shown[1] && (v.votes[shown[1].id] || []).length === n);
+      var rk = top[p.id];
       var open = state.open === p.id;
-      var waiting = state.pending[p.id] || state.pendProps.some(function (x) { return x.id === p.id; });
+      var waiting = Object.keys(state.pending).some(function (k) { return (state.pending[k].id || k) === p.id; }) || state.pendProps.some(function (x) { return x.id === p.id; });
       var th = p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : icon(kind);
       var av = vs.slice(0, 6).map(function (x) { return '<span class="av" style="--c:' + colorOf(x, names) + '">' + first(x) + "</span>"; }).join("") + (vs.length > 6 ? '<span class="av more">+' + (vs.length - 6) + "</span>" : "");
-      var meta = KINDS[kind] + (p.where ? "・" + esc(p.where) : "");
+      var meta = KINDS[kind] + (BY_AREA && state.tab === "all" && areaName(p.place) ? "・" + esc(areaName(p.place)) : "") + (p.where ? "・" + esc(p.where) : "");
       var det = "";
       if (open) {
         det = '<div class="det" id="det-' + esc(p.id) + '">' + (p.intro ? "<p>" + esc(p.intro) + "</p>" : "") +
@@ -301,7 +344,7 @@
       return '<li class="row' + (open ? " open" : "") + '" data-id="' + esc(p.id) + '">' +
         '<span class="th k-' + kind + '">' + th + "</span>" +
         '<span class="bd"><button type="button" class="nm" data-act="open" aria-expanded="' + open + '" aria-controls="det-' + esc(p.id) + '">' +
-        (lead ? '<span class="lead">第 1</span>' : "") + "<span>" + esc(p.title) + "</span></button>" +
+        (rk ? '<span class="lead r' + rk + '">第 ' + rk + "</span>" : "") + "<span>" + esc(p.title) + "</span></button>" +
         '<span class="meta">' + meta + (waiting ? '<span class="wait">待送出</span>' : "") + "</span>" +
         '<span class="bar" aria-hidden="true"><span style="width:' + Math.round(n / max * 100) + '%"></span></span>' +
         '<span class="who">' + av + '<span class="cnt">' + (n ? n + " 票" : "還沒人投") + "</span></span>" + det + "</span>" +
@@ -321,7 +364,7 @@
     if (!name) { askName(function () { vote(id); }); return; }
     var v = view();
     var on = (v.votes[id] || []).indexOf(name) < 0;
-    state.pending[id] = { name: name, on: on }; save(K_PEND, state.pending);
+    state.pending[pendKey(id, name)] = { id: id, name: name, on: on }; save(K_PEND, state.pending);
     render();
     var p = v.list.filter(function (x) { return x.id === id; })[0];
     var n = (withPending(state.votes, state.pending)[id] || []).length;
@@ -351,7 +394,8 @@
   function openPropose() {
     if (!me()) { askName(openPropose); return; }
     $("pTitle").value = ""; $("pWhere").value = ""; $("pIntro").value = ""; $("pErr").hidden = true;
-    setKind(state.tab === "all" ? "food" : state.tab);
+    if (BY_AREA) { setArea(state.tab === "all" ? TABS[1][0] : state.tab); setKind("spot"); }
+    else setKind(state.tab === "all" ? "food" : state.tab);
     openSheet("propSheet");
   }
   var pKind = "food";
@@ -359,15 +403,20 @@
     pKind = k;
     Array.prototype.forEach.call(document.querySelectorAll("#pKinds button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-k") === k)); });
   }
+  var pArea = "";
+  function setArea(k) {
+    pArea = k;
+    Array.prototype.forEach.call(document.querySelectorAll("#pAreas button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-a") === k)); });
+  }
   function submitPropose(ev) {
     ev.preventDefault();
     var p;
-    try { p = makeProposal({ title: $("pTitle").value, where: $("pWhere").value, intro: $("pIntro").value, kind: pKind }, me(), cfg.place); }
+    try { p = makeProposal({ title: $("pTitle").value, where: $("pWhere").value, intro: $("pIntro").value, kind: pKind, place: BY_AREA ? pArea : "" }, me(), cfg.place); }
     catch (e) { $("pErr").textContent = e.message; $("pErr").hidden = false; $("pTitle").focus(); return; }
     var exists = view().list.some(function (x) { return String(x.title).trim() === p.title; });
     if (exists) { $("pErr").textContent = "「" + p.title + "」已經在清單上了，直接投票就好。"; $("pErr").hidden = false; return; }
     state.pendProps.push(p); save(K_PEND_P, state.pendProps);
-    state.pending[p.id] = { name: me(), on: true }; save(K_PEND, state.pending); // 提議的人先投自己一票
+    state.pending[pendKey(p.id, me())] = { id: p.id, name: me(), on: true }; save(K_PEND, state.pending); // 提議的人先投自己一票
     closeSheet("propSheet");
     state.tab = "all"; state.keep = null; render();
     toast("已提議「" + p.title + "」，也幫你投了一票");
@@ -386,10 +435,24 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
+  // 舊版只存在這支手機的票，第一次打開時排進待送出（之後照常補送）
+  function importLegacy() {
+    if (!cfg.legacyVotesKey || load(LS + "vote_legacy_done_v1", false)) return;
+    var known = (cfg.seed || []).map(function (p) { return p.id; });
+    var add = legacyPending(load(cfg.legacyVotesKey, {}), state.votes, known);
+    Object.keys(add).forEach(function (k) { if (!state.pending[k]) state.pending[k] = add[k]; });
+    save(K_PEND, state.pending); save(LS + "vote_legacy_done_v1", true);
+  }
+
   function init() {
+    if (BY_AREA && $("pAreas")) {
+      $("pAreas").innerHTML = TABS.slice(1).map(function (t) { return '<button type="button" data-a="' + esc(t[0]) + '" aria-pressed="false">' + esc(t[1]) + "</button>"; }).join("");
+      $("pAreaWrap").hidden = false;
+    }
+    importLegacy();
     render();
     document.addEventListener("click", function (e) {
-      var t = e.target.closest("[data-tab],[data-act],[data-name],#retry,#who,[data-close],#pKinds button");
+      var t = e.target.closest("[data-tab],[data-act],[data-name],#retry,#who,[data-close],#pKinds button,#pAreas button");
       if (!t) { if (e.target.classList && e.target.classList.contains("sheet")) closeSheet(e.target.id); return; }
       if (t.hasAttribute("data-tab")) { state.tab = t.getAttribute("data-tab"); state.open = null; state.keep = null; render(); return; }
       if (t.hasAttribute("data-name")) { pickName(t.getAttribute("data-name")); return; }
@@ -397,6 +460,7 @@
       if (t.id === "who") { askName(); return; }
       if (t.id === "retry") { if (state.authNeeded && !TripData.askKey()) return; flush(); return; }
       if (t.parentNode && t.parentNode.id === "pKinds") { setKind(t.getAttribute("data-k")); return; }
+      if (t.parentNode && t.parentNode.id === "pAreas") { setArea(t.getAttribute("data-a")); return; }
       var act = t.getAttribute("data-act"), row = t.closest("[data-id]"), id = row && row.getAttribute("data-id");
       if (act === "vote" && id) vote(id);
       else if (act === "open" && id) { state.open = state.open === id ? null : id; render(); var b = document.querySelector('[data-id="' + id + '"] .nm'); if (b) b.focus(); }
