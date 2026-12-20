@@ -356,6 +356,7 @@
   if (name) openList();
   if (twdOn || !rate) fetchRate();
   setTab(location.hash === "#ranks" ? "ranks" : "list");
+  setTimeout(function () { window.scrollTo(0, 0); }, 0);
   render();
   if (name) sync(); else loadNames();
 })();
