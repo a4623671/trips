@@ -15,10 +15,21 @@
 
   /* ---------- 排行：只留全日本買得到的 ---------- */
   var LOCAL = /沖繩|沖縄|那霸|那覇|國際通|石垣|宮古|琉球|紅芋|紅いも|泡盛|Orion|オリオン|風獅爺|シーサー|壺屋|久米島|香檸|シークヮーサー|塔可|豬肉蛋|朝蕎麥|滷豬|炸甜球|サーターアンダギー|A&W|黑糖|黒糖|金楚糕|ちんすこう|Blue Seal|BLUE SEAL|ブルーシール|月桃|首里|雪鹽|雪塩|島辣椒|八重山|南風堂|御菓子御殿|さんぴん|香片茶|海葡萄|苦瓜|ゴーヤ|美ら海|ちゅら/i;
-  var HIDE = { food: 1, liquor: 1, snacks: 1 }; // 北海道版第二批補上
+  var HIDE = { snacks: 1 };
   var R = OkinawaShoppingRanks;
+  var H = window.HokkaidoShopping; // 伴手禮、酒類換成北海道版（hokkaido-shopping-data.js）
+  if (H) {
+    Object.keys(H.sources).forEach(function (k) { R.sources["hk_" + k] = H.sources[k]; });
+    Object.keys(H.tags).forEach(function (k) { R.tags[k] = H.tags[k]; });
+  }
   R.groups.forEach(function (g) {
-    if (HIDE[g.id]) { g.hidden = true; return; }
+    var hk = H && H.groups[g.id];
+    if (hk) {
+      g.label = hk.label; g.focus = hk.focus; g.sourceLabels = hk.sourceLabels;
+      ["video", "taiwan"].forEach(function (s) { g[s] = (hk[s] || []).map(function (e) { return [e[0], "hk_" + e[1], e[2]]; }); });
+      return;
+    }
+    if (HIDE[g.id] || g.id === "food" || g.id === "liquor") { g.hidden = true; return; }
     ["video", "taiwan"].forEach(function (s) {
       if (!Array.isArray(g[s])) return;
       g[s] = g[s].filter(function (e) {
@@ -34,6 +45,7 @@
   R.groups.forEach(function (g) { if (g.hidden) return; ["video", "taiwan"].forEach(function (s) { (g[s] || []).forEach(function (e) { if (!groupOf.has(e[0])) groupOf.set(e[0], g.group); }); }); });
   // 照片放在沖繩站的資料夾
   OkinawaShoppingPhotos.forEach(function (v) { if (v && v.url && !/^(https?:|\/|\.\.\/)/.test(v.url)) v.url = OKI + v.url; });
+  if (H) H.photos.forEach(function (p) { OkinawaShoppingPhotos.set(p[0], p[1]); });
   function photoOf(title) { return title ? OkinawaShoppingPhotos.get(title) || null : null; }
   function pricing(it) {
     if (!it.r) return null;
@@ -181,8 +193,8 @@
     if (pr) { var nums = pr.offers.map(function (o) { return +o[1]; }).filter(function (n) { return n > 0; }); if (nums.length) return { yen: Math.min.apply(null, nums) }; }
     return null;
   }
-  var CAT = { beauty: "藥妝", supplements: "藥妝", cosmetics: "藥妝", conbini: "零食・超商", snacks: "零食・超商", electronics: "電器", smallGoods: "小物", gift: "伴手禮", liquor: "伴手禮" };
-  var ORDER = ["藥妝", "零食・超商", "伴手禮", "電器", "小物", "自己記的"];
+  var CAT = { beauty: "藥妝", supplements: "藥妝", cosmetics: "藥妝", conbini: "零食・超商", snacks: "零食・超商", electronics: "電器", smallGoods: "小物", gift: "伴手禮", liquor: "酒類" };
+  var ORDER = ["伴手禮", "酒類", "藥妝", "零食・超商", "電器", "小物", "自己記的"];
   function catOf(it) { return it.r ? CAT[it.g || groupOf.get(it.r)] || "自己記的" : "自己記的"; }
 
   /* ---------- 畫面 ---------- */
@@ -352,7 +364,7 @@
   pd.addEventListener("click", function (e) { if (e.target === pd || e.target.closest("[data-close]")) pd.close(); });
 
   /* ---------- 開始 ---------- */
-  OkinawaRankView(paintRankButtons, function () { return null; });
+  HokkaidoRankView(paintRankButtons, function () { return null; });
   if (name) openList();
   if (twdOn || !rate) fetchRate();
   setTab(location.hash === "#ranks" ? "ranks" : "list");
