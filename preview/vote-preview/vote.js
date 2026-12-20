@@ -144,7 +144,7 @@
       state.votes = res[1].data && typeof res[1].data === "object" ? res[1].data : {};
       state.sha.props = res[0].sha; state.sha.votes = res[1].sha;
       save(K_PROPS, state.props); save(K_VOTES, state.votes);
-      state.loaded = true;
+      state.loaded = true; state.keep = null;
       state.failed = !!(res[0].raw || res[1].raw);
       if (!state.failed) { state.ok = new Date().toISOString(); save(K_OK, state.ok); }
     }).catch(function () {
@@ -269,6 +269,12 @@
     }
     box.removeAttribute("aria-busy");
     var shown = ranked(v.list.filter(function (p) { return state.tab === "all" || (KINDS[p.kind] ? p.kind : "spot") === state.tab; }), v.votes);
+    // 剛按的那一項不要從手指底下跳走：投票時維持原本順序，重新載入或換分類時才重排
+    if (state.keep) {
+      var at = {}; state.keep.forEach(function (id, i) { at[id] = i; });
+      shown.sort(function (a, b) { return (a.id in at ? at[a.id] : -1) - (b.id in at ? at[b.id] : -1); });
+    }
+    state.keep = shown.map(function (p) { return p.id; });
     if (!shown.length) {
       box.innerHTML = '<li class="empty"><svg viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="12" width="28" height="22" rx="3"/><path d="M15 12V8h14v4M16 23l4 4 8-8"/></svg><h2>' +
         (v.list.length ? "這一類還沒有候選" : "還沒有候選地點") + "</h2><p>想去的店或景點，按右下「提議」加進來，大家就能投票。</p>" +
@@ -363,7 +369,7 @@
     state.pendProps.push(p); save(K_PEND_P, state.pendProps);
     state.pending[p.id] = { name: me(), on: true }; save(K_PEND, state.pending); // 提議的人先投自己一票
     closeSheet("propSheet");
-    state.tab = "all"; render();
+    state.tab = "all"; state.keep = null; render();
     toast("已提議「" + p.title + "」，也幫你投了一票");
     flush();
   }
@@ -385,7 +391,7 @@
     document.addEventListener("click", function (e) {
       var t = e.target.closest("[data-tab],[data-act],[data-name],#retry,#who,[data-close],#pKinds button");
       if (!t) { if (e.target.classList && e.target.classList.contains("sheet")) closeSheet(e.target.id); return; }
-      if (t.hasAttribute("data-tab")) { state.tab = t.getAttribute("data-tab"); state.open = null; render(); return; }
+      if (t.hasAttribute("data-tab")) { state.tab = t.getAttribute("data-tab"); state.open = null; state.keep = null; render(); return; }
       if (t.hasAttribute("data-name")) { pickName(t.getAttribute("data-name")); return; }
       if (t.hasAttribute("data-close")) { closeSheet(t.getAttribute("data-close")); return; }
       if (t.id === "who") { askName(); return; }
