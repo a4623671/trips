@@ -1,0 +1,97 @@
+{
+  "id": "okinawa-2026",
+  "features": {
+    "shopping": true,
+    "guidePages": true,
+    "shipNav": true,
+    "cardIntro": true,
+    "cruise": true
+  },
+  "offlineData": [
+    "https://raw.githubusercontent.com/a4623671/cruise-votes/main/plan.json",
+    "https://raw.githubusercontent.com/a4623671/cruise-votes/main/votes.json",
+    "https://raw.githubusercontent.com/a4623671/cruise-votes/main/comments.json",
+    "https://raw.githubusercontent.com/a4623671/cruise-votes/main/geo.json",
+    "https://raw.githubusercontent.com/a4623671/cruise-votes/main/images.json",
+    "https://raw.githubusercontent.com/a4623671/cruise-votes/main/proposals.json"
+  ],
+  "cache": {
+    "prefix": "okc"
+  },
+  "data": {
+    "rawBase": "https://raw.githubusercontent.com/a4623671/cruise-votes/main/",
+    "api": "https://api.github.com/repos/a4623671/cruise-votes/contents/",
+    "apiPath": "/repos/a4623671/cruise-votes/contents/",
+    "route": ""
+  },
+  "sync": {
+    "keyName": "okinawa_sync_key_v1"
+  },
+  "app": {
+    "name": "沖繩五日郵輪",
+    "shortName": "沖繩郵輪",
+    "color": "#0c2a43",
+    "icon": "app-icon-v3",
+    "url": "https://a4623671.github.io/okinawa-cruise-2026/",
+    "title": "MSC榮耀號・沖繩郵輪岸上觀光（2026/12/16–12/20）",
+    "nickname": "喝光船長的蘭姆酒！沖繩5天4夜海盜宿醉團",
+    "offlineTitle": "MSC 榮耀號・沖繩 5 日離線行程",
+    "planTitle": "行程排程板・MSC沖繩（2026/12/16–20）",
+    "prepTitle": "MSC榮耀號・搭船準備事項總整理"
+  },
+  "ls": "",
+  "itin": {
+    "defaultDay": "2026-12-17",
+    "homeTzDays": "d===1||d===5",
+    "routeLine": "2026/12/16 基隆 → 宮古島 → 那霸 → 石垣島 → 12/20 基隆",
+    "filePrefix": "沖繩",
+    "startLabel": "12/16",
+    "drvShipJa": "（クルーズ船 MSCベリッシマ）",
+    "introPlace": "{miyako:'宮古島',naha:'那霸',ishigaki:'石垣島'}",
+    "offlineHead": "喝光船長的蘭姆酒！沖繩5天4夜",
+    "offlineNote": "時間為當地時間，以船上公告為準",
+    "souvPn": "{miyako:'🏝 宮古島',naha:'🌺 那霸',ishigaki:'🪨 石垣島'}",
+    "souvKeys": "['miyako','naha','ishigaki']",
+    "frameTitle": "岸上觀光行程詳情"
+  },
+  "days": {
+    "lastIndex": 4
+  },
+  "home": {
+    "emergencySub": "110／119、駐那霸辦事處、走散怎麼辦",
+    "eyebrow": "MSC 榮耀號 BELLISSIMA",
+    "routeLabel": "航程",
+    "offlineHeading": "海上沒網路也能開",
+    "tz": "Asia/Taipei",
+    "portMap": "{'2026-12-17':'宮古島','2026-12-18':'那霸','2026-12-19':'石垣島'}",
+    "departText": "今天出發・18:00 基隆開船",
+    "midLastN": -3,
+    "lastN": -4,
+    "returnText": "今天回到基隆"
+  },
+  "trip": {
+    "start": "2026-12-16"
+  },
+  "recap": {
+    "featLabel": "船",
+    "jpDaysLabel": "三個港口日",
+    "stopsLabel": "個上岸走過的點"
+  },
+  "plan": {
+    "deadline": "2026-12-02T22:00:00+08:00",
+    "catalogSections": "['s-naha','s-miyako','s-ishigaki']",
+    "geoBox": "{naha:'127.55,26.05,128.00,26.45',miyako:'125.15,24.65,125.55,24.95',ishigaki:'124.00,24.25,124.40,24.60'}",
+    "geoHints": "{naha:['沖縄','那覇'],miyako:['宮古島','平良'],ishigaki:['石垣島']}",
+    "placeNames": "{naha:'🌺那霸',miyako:'🏝宮古島',ishigaki:'🪨石垣島'}",
+    "dayColors": "{'2026-12-16':'#64748b','2026-12-17':'#e05307','2026-12-18':'#1b6f9e','2026-12-19':'#7a3fa0','2026-12-20':'#0e6e5a'}"
+  },
+  "terms": {
+    "gather": "集合",
+    "gatherPoint": "集合點",
+    "verifyNote": "出發前請複查船方公告",
+    "tourModes": "每段移動可以選步行、計程車或公車（那霸另有單軌），時間會跟著重算。離島公車班次少，等車抓 30 分鐘。",
+    "tourGobar": "旅途中這條一直在上面：現在在哪、下一站幾點、離最晚上船還有多久。剩 1 小時變橘、30 分變紅。點一下跳到那張卡。",
+    "tourFab": "右下角這顆點開有：地圖、定位、備忘錄、採買和更多。紅色數字＝今天待辦的備忘。",
+    "tourMore": "緊急資訊、分帳、精簡模式、字體大小、深色模式、回台禁帶、跳港標準。"
+  }
+}

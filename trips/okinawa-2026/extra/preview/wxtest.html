@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>天氣卡樣式測試</title></head>
+<body><div id="out" style="max-width:400px;margin:0 auto"></div>
+<script>
+fetch('../itinerary.html?t='+Date.now()).then(r=>r.text()).then(t=>{
+ var css=t.match(/<style>([\s\S]*?)<\/style>/)[1];var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+ function strip(){var h='';for(var i=7;i<=19;i++)h+='<div class="wxh'+(i<9?' past':'')+'"><span>'+i+'時</span><i>⛅</i><b>24°</b><small>20%</small></div>';return '<div class="wxstrip">'+h+'</div>';}
+ function card(lvl,txt,open,l2){return '<div class="plan on"><div class="dayhead"><div class="dh-top"><div class="dh-kick">DAY 3</div><h2>那霸<span class="dh-date">12/18（五）</span></h2></div><div class="times" style="--n:4"><div><small>到港</small><b>07:00</b></div><div><small>下船</small><b>08:00</b></div><div class="key"><small>最晚上船</small><b>18:15</b></div><div><small>離港</small><b>19:00</b></div></div></div>'
+  +'<div class="wxcard wxday"><div class="wx-main"><div class="wx-temp">25°<small>/21°</small></div><div class="wx-lines"><div class="wx-l1">晴時多雲・降雨 29%</div><div class="wx-l2">'+l2+'</div><div class="wx-sub">即時 21°</div></div></div>'
+  +'<div class="wx-foot"><span class="risk risk-'+lvl+'">'+txt+'</span><details class="wxmore"'+(open?' open':'')+'><summary>逐時預報</summary><div class="wxnote">依公開預報推估（取消靠港紅線：持續風 34–38 節／陣風 40 節；湧浪 4m 啟動船內管制）・最終由船長與港務局決定</div>'+strip()+'</details></div></div></div>';}
+ var l2='風 10–22 節・浪高 1.2m（湧浪 0.8m）';
+ document.getElementById('out').innerHTML=card('ok','靠港條件良好',false,l2)+card('orange','靠港風險偏高・可能延後或改靠',true,l2)+'<div style="height:10px"></div>';
+ var dk=document.createElement('div');dk.className='darkbox';dk.innerHTML=card('yellow','風浪偏大・留意船方公告',false,l2);document.getElementById('out').appendChild(dk);
+ document.body.insertAdjacentHTML('beforeend','<p style="text-align:center">深色 → <button onclick="document.body.classList.toggle(\'dark\')">切換</button></p>');
+});
+</script></body></html>

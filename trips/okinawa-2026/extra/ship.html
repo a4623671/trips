@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#13263d">
+<title>船上導航・MSC榮耀號</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#f4f0e8}
+body{font-family:-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#13263d}
+.top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:#13263d;color:#fbf9f5}
+.top a{color:#fbf9f5;text-decoration:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:22px;flex:none}
+.top a:active{background:rgba(255,255,255,.12)}
+.top h1{font-size:18px;line-height:1.2}
+.top p{font-size:12px;opacity:.75;margin-top:2px}
+</style>
+</head>
+<body>
+<header class="top"><a href="index.html" title="回首頁" aria-label="回首頁">‹</a><div><h1>🧭 船上導航</h1><p>MSC 榮耀號・選起點和目的地，一步步帶路</p></div></header>
+<main id="shipnav"></main>
+<script src="ship-nav.js?v=20261211-shipdetail"></script>
+<script>ShipNav.mount(document.getElementById('shipnav'));</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});</script>
+<script src="img-zoom.js?v=20261211-1" defer></script>
+<script src="site-update.js?v=20261220-upd" defer></script>
+</body>
+</html>

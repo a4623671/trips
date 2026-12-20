@@ -1,0 +1,7 @@
+  "guide.html",
+  "offline.html",
+  "ship.html",
+  "ship-nav.js",
+  "parco.html",
+  "parco-map.js",
+  "trip-intro.js",

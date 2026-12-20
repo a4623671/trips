@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#13263d">
+<title>PARCO CITY 樓層地圖・浦添</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#f4f0e8}
+body{font-family:-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#13263d}
+body.dark{background:#0f1a26}
+.top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:#13263d;color:#fbf9f5}
+.top a{color:#fbf9f5;text-decoration:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:22px;flex:none}
+.top a:active{background:rgba(255,255,255,.12)}
+.top h1{font-size:18px;line-height:1.2}
+.top p{font-size:12px;opacity:.75;margin-top:2px}
+</style>
+</head>
+<body>
+<header class="top"><a href="index.html" title="回首頁" aria-label="回首頁">‹</a><div><h1>PARCO CITY 樓層地圖</h1><p>12/18 那霸・浦添・找店、標有興趣、分頭買</p></div></header>
+<main id="parcomap"></main>
+<script src="trip-intro.js?v=20261216-tax"></script>
+<script src="parco-map.js?v=20261211-parcoshape"></script>
+<script src="trip-data.js?v=20261215-cloud"></script>
+<script src="parco-votes.js?v=20261211-parcoshape"></script>
+<script>
+(function(){
+ var dark=false;try{var v=localStorage.getItem('ok_it_dark');dark=v==='1'||(v==null&&matchMedia('(prefers-color-scheme: dark)').matches);}catch(e){}
+ if(dark){document.body.classList.add('dark');document.documentElement.style.background='#0f1a26';}
+ var p=new URLSearchParams(location.search);
+ var el=document.getElementById('parcomap'),PV=window.ParcoVotes;
+ var ctl=ParcoMap.mount(el,{focus:p.get('focus')||'',cardHref:'final.html?day=2026-12-18',votes:PV?PV.votes:null});
+ if(PV)PV.mount(el,ctl);
+})();
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});</script>
+<script src="site-update.js?v=20261220-upd" defer></script>
+</body>
+</html>

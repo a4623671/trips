@@ -1,0 +1,40 @@
+name: 建置並發布網站
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 測試（每趟行程各建一份來測、同步服務路由）
+        run: tools/test.sh
+      - name: 沖繩對照版和原本網站（2026-12-20 定版）逐檔比對
+        run: |
+          git clone --depth 1 --branch backup/before-trips-engine-20261220 https://github.com/a4623671/okinawa-cruise-2026 /tmp/okinawa-old
+          tools/check-okinawa-parity.sh /tmp/okinawa-old
+      - name: 建置
+        run: python3 tools/build.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

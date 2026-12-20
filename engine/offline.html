@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>⟪app.offlineTitle⟫</title>
+<style>
+body { font: 1rem/1.55 system-ui,sans-serif; max-width: 42rem; margin: auto; padding: 1rem; color: #182433; }
+h1 { line-height: 1.15; } h2 { font-size: 1.3rem; } h3 { font-size: 1rem; margin-bottom: .25rem; }
+section { border-top: 1px solid #b8c4cf; margin-top: 1.5rem; } li { margin-bottom: .35rem; overflow-wrap: anywhere; }
+.times { list-style: none; padding: 0; } time { overflow-wrap: anywhere; }
+.stale { background: #fef3c7; color: #7c2d12; padding: .5rem .75rem; border-radius: .5rem; font-weight: 700; }
+@media print { body { font-size: 10pt; } h2,h3 { break-after: avoid; } li { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1>⟪app.offlineTitle⟫</h1>
+⟪block:offline-static⟫</main>
+<script>
+/* 連網時比對排程板，這份比較舊就提醒 */
+(function () {
+  var mine = Date.parse(document.getElementById("ver").getAttribute("datetime"));
+  if (!navigator.onLine || !window.fetch || isNaN(mine)) return;
+  var ctl = window.AbortController ? new AbortController() : null;
+  if (ctl) setTimeout(function () { ctl.abort(); }, 8000);
+  fetch("⟪data.rawBase⟫plan.json?t=" + Date.now(), { cache: "no-store", signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.json(); })
+    .then(function (p) { var live = Date.parse(p && p.updated); if (live > mine + 1000) document.getElementById("stale").hidden = false; })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>

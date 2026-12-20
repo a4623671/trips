@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="⟪app.color⟫">
+<link rel="apple-touch-icon" href="images/⟪app.icon⟫-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="images/⟪app.icon⟫-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="⟪app.shortName⟫">
+<title>⟪app.title⟫</title>
+<style>
+:root{--navy:#0c2a43;--navy2:#123a5a;--ink:#10263a;--muted:#5b6b7a;--paper:#fbf8f2;--cream:#f3ead8;--gold:#d6a85a;--line:rgba(255,255,255,.22);--r:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--navy);color:#fff;min-height:100vh;padding:28px 16px 0}
+.box{max-width:520px;margin:0 auto;padding-bottom:20px}
+body{--okc-info-fg:#fff;--okc-info-bg:rgba(255,255,255,.08);--okc-info-line:rgba(255,255,255,.35)}
+.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:700}
+h1{font-size:28px;line-height:1.2;margin:6px 0 10px;letter-spacing:.02em}
+.cd{display:inline-block;font-size:13px;font-weight:700;color:var(--navy);background:var(--gold);border-radius:999px;padding:4px 11px}
+.cd:empty{display:none}
+.route{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin:22px 0 24px;position:relative}
+.route:before{content:"";position:absolute;left:10%;right:10%;top:6px;border-top:2px dashed var(--line)}
+.route li{text-align:center;position:relative}
+.route i{display:block;width:14px;height:14px;margin:0 auto 7px;border-radius:50%;background:var(--navy);border:2px solid rgba(255,255,255,.55)}
+.route li.port i{background:#fff;border-color:#fff}
+.route li.now i{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px rgba(214,168,90,.28)}
+.route b{display:block;font-size:13px;font-weight:700;white-space:nowrap}
+.route small{display:block;font-size:11px;opacity:.65;margin-top:2px}
+.route li.now b{color:var(--gold)}
+.route a{display:block;color:inherit;text-decoration:none;padding:2px 0;border-radius:8px}
+.route a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tips{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin:0 0 12px;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.85)}
+.tips p+p{margin-top:4px}
+.tips a{color:var(--gold);font-weight:700}
+.howto{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px 11px;margin:0 0 12px;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.85)}
+.howto .hh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.howto h2{font-size:13.5px;line-height:1.3;color:#fff}
+.howto .seg{display:inline-flex;border:1px solid rgba(214,168,90,.6);border-radius:999px;padding:2px}
+.howto .seg button{border:0;background:none;color:rgba(255,255,255,.72);font:inherit;font-size:12px;font-weight:700;line-height:1;padding:6px 12px;border-radius:999px;cursor:pointer}
+.howto .seg button[aria-selected="true"]{background:var(--gold);color:var(--navy)}
+.howto .seg button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.howto ol{padding-left:19px}
+.howto li+li{margin-top:4px}
+.howto li::marker{color:var(--gold);font-weight:700}
+.howto b{color:#fff}
+.howto b.k{display:inline-block;padding:0 5px;border:1px solid rgba(255,255,255,.35);border-radius:5px;font-size:11.5px;line-height:1.45;font-weight:700;white-space:nowrap}
+.howto .sub{display:block;font-size:11.5px;color:rgba(255,255,255,.6)}
+.howto .ft{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);font-size:11.5px;color:rgba(255,255,255,.62)}
+a.card{display:flex;gap:12px;color:var(--ink);text-decoration:none;background:var(--paper);border-radius:var(--r);padding:14px;transition:transform .12s,box-shadow .12s;outline:none}
+a.card:hover{box-shadow:0 6px 18px rgba(0,0,0,.28)}
+a.card:active{transform:scale(.98)}
+a.card:focus-visible{box-shadow:0 0 0 3px var(--gold)}
+.ic{flex:none;width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#e8eef3}
+a.card h2{font-size:16px;line-height:1.3}
+a.card p{font-size:12px;line-height:1.5;color:var(--muted);margin-top:3px}
+a.feat{background:var(--cream);padding:18px 16px;align-items:center;margin-bottom:10px;border-left:5px solid var(--gold)}
+a.feat .ic{width:52px;height:52px;font-size:28px;background:#fff}
+a.feat h2{font-size:20px}
+a.feat p{font-size:13px}
+a.feat .go{margin-left:auto;font-size:22px;color:#a17a3a;flex:none}
+a.tax{background:var(--gold);color:var(--navy);padding:16px;align-items:center;margin-bottom:10px;border:2px solid #f0cf8f}
+a.tax .ic{width:52px;height:52px;background:var(--navy);color:var(--gold);font-size:13px;font-weight:800;line-height:1.1;text-align:center}
+a.tax .tag{color:var(--navy);background:rgba(255,255,255,.55);border-radius:4px;padding:0 6px}
+a.tax h2{font-size:21px}
+a.tax p{color:#3a2c12;font-size:13px}
+a.tax .pts{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;padding:0;list-style:none}
+a.tax .pts li{font-size:11.5px;font-weight:700;line-height:1.5;background:rgba(12,42,67,.1);border-radius:999px;padding:1px 8px;white-space:nowrap}
+a.tax .go{margin-left:auto;font-size:22px;color:var(--navy);flex:none}
+a.tax:focus-visible{box-shadow:0 0 0 3px #fff}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;color:#8a6428;margin-bottom:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid a.card{flex-direction:column;gap:10px;min-height:128px}
+.sec{font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.6);font-weight:700;margin:18px 2px 8px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dl{display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin-left:auto}
+.dl button{position:relative;overflow:visible;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:30px;min-width:30px;padding:0 9px;border-radius:999px;border:1px solid rgba(214,168,90,.7);background:rgba(214,168,90,.08);color:var(--gold);font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s}
+.dl button:hover{background:rgba(214,168,90,.16)}
+.dl button:active{transform:scale(.97)}
+.dl button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.dl button:disabled{cursor:default}
+.dl button svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dl button>*{position:relative;z-index:1}
+.dl button i{position:absolute;z-index:0;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,rgba(214,168,90,.14),rgba(214,168,90,.34));box-shadow:inset -1.5px 0 0 rgba(240,205,140,.9);transition:width .35s ease}
+.dl button.run{color:#f6dfb0;min-width:112px;justify-content:center;cursor:progress;font-variant-numeric:tabular-nums}
+.dl button.run:disabled{opacity:1}
+.dl button.run i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:translateX(-100%);animation:dl-shine 1.6s ease-in-out infinite}
+@keyframes dl-shine{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.dl button i{transition:none}.dl button.run i::after{animation:none}}
+.dl button.ok{border-color:rgba(159,224,180,.55);background:rgba(159,224,180,.07);color:#a9e3bd}
+.dl button.warn{border-color:rgba(240,180,110,.8);color:#f3c27e}
+.dl .btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.dl button.inst{padding:0;width:30px}
+.dl button.ico{padding:0;width:30px}
+.dl button[hidden]{display:none}
+.dl button.del{border-color:rgba(240,140,130,.6);background:rgba(240,140,130,.07);color:#f0a59b;margin-left:6px}
+#dl-t:empty{display:none}
+.dl button i{border-radius:999px;overflow:hidden}
+.dl button.new::before{content:"";position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:#ff8a65;box-shadow:0 0 0 2px var(--navy);z-index:2}
+.dl small.quiet{display:none}
+.inst-d{border:0;border-radius:16px;padding:0;max-width:340px;width:calc(100% - 32px);background:var(--paper);color:var(--ink);box-shadow:0 18px 48px rgba(0,0,0,.4)}
+.inst-d::backdrop{background:rgba(6,20,33,.6)}
+.inst-d .hd{display:flex;align-items:center;gap:12px;padding:18px 18px 6px}
+.inst-d .hd img{width:52px;height:52px;border-radius:12px;flex:none}
+.inst-d h2{font-size:17px;line-height:1.3}
+.inst-d .hd p{font-size:12.5px;color:var(--muted);margin-top:2px}
+.inst-d ol{margin:10px 18px 4px 36px;font-size:14.5px;line-height:1.6}
+.inst-d ol li+li{margin-top:6px}
+.inst-d b.k{display:inline-block;min-width:24px;padding:0 6px;border:1px solid rgba(16,38,58,.25);border-radius:6px;background:#fff;text-align:center;font-weight:700}
+.inst-d .ft{display:flex;justify-content:flex-end;padding:12px 18px 16px}
+.inst-d .ft button{height:36px;padding:0 18px;border-radius:999px;border:0;background:var(--navy);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.dl small{font-size:11px;line-height:1.4;color:rgba(255,255,255,.62);text-align:right;max-width:220px;overflow-wrap:anywhere}
+.dl{max-width:100%;min-width:0}
+.dl small:empty{display:none}
+@media (min-width:480px){h1{font-size:32px}.grid a.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="box">
+<div class="eyebrow">⟪home.eyebrow⟫</div>
+<h1>⟪app.name⟫</h1>
+<div class="top"><span class="cd" id="cd"></span>
+<div class="dl" id="dl"><div class="btns"><button type="button" class="inst" id="inst-b" aria-label="安裝到手機" title="安裝到手機" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg></button><button type="button" id="dl-b" aria-describedby="dl-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="dl-ic" d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="dl-t">整站離線</span><i id="dl-fill" aria-hidden="true"></i></button><button type="button" class="ico del" id="dl-x" aria-label="刪除離線資料" title="刪除離線資料" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button></div><small id="dl-s" aria-live="polite"></small></div>
+</div>
+<ol class="route" id="route" aria-label="⟪home.routeLabel⟫">
+⟪block:home-route⟫</ol>
+⟪block:home-tips⟫<section class="howto" id="a2hs" aria-labelledby="a2hs-h"><div class="hh"><h2 id="a2hs-h">📱 ⟪home.offlineHeading⟫</h2><div class="seg" role="tablist" aria-label="選手機"><button type="button" role="tab" id="tab-ios" aria-controls="howto-ios" aria-selected="true">iPhone</button><button type="button" role="tab" id="tab-and" aria-controls="howto-and" aria-selected="false">Android</button></div></div>
+<ol id="howto-ios" role="tabpanel" aria-labelledby="tab-ios"><li>用 <b>Safari</b> 開這頁（從 LINE 點開的要先改用 Safari）</li><li>點下方分享鈕 <b class="k">⬆︎</b>，往下找「加入主畫面」<span class="sub">iOS 26 先點右下 <b class="k">⋯</b> 再點「分享」</span></li><li>按右上「新增」（有「打開為網頁 App」就保持開著）</li><li>從主畫面的「⟪app.shortName⟫」圖示打開，按右上 <b class="k">⬇ 離線版</b>，等它變成綠勾<span class="sub">要在圖示裡按，在 Safari 裡存的主畫面用不到</span></li></ol>
+<ol id="howto-and" role="tabpanel" aria-labelledby="tab-and" hidden><li>用 <b>Chrome</b> 開這頁（從 LINE 點開的要先改用 Chrome）</li><li>點右上 <b class="k">⋮</b>，選「加到主畫面」或「安裝應用程式」，再按「安裝」<span class="sub">也可以直接按本頁右上的手機圖示</span></li><li>從主畫面的「⟪app.shortName⟫」圖示打開，按右上 <b class="k">⬇ 離線版</b>，等它變成綠勾</li></ol>
+<p class="ft">建議連 Wi-Fi 下載。出發前開飛航模式點圖示試一次，看得到行程就好了。</p></section>
+<script>
+/* 離線說明：iPhone／Android 分頁，依手機預選 */
+(function(){var ua=navigator.userAgent||'',and=/Android/i.test(ua);
+var T={ios:document.getElementById('tab-ios'),and:document.getElementById('tab-and')},P={ios:document.getElementById('howto-ios'),and:document.getElementById('howto-and')};
+function pick(k){for(var x in T){var on=x===k;T[x].setAttribute('aria-selected',on?'true':'false');T[x].tabIndex=on?0:-1;P[x].hidden=!on;}}
+T.ios.onclick=function(){pick('ios');};T.and.onclick=function(){pick('and');};
+[T.ios,T.and].forEach(function(b){b.onkeydown=function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){var k=b===T.ios?'and':'ios';pick(k);T[k].focus();e.preventDefault();}};});
+pick(and?'and':'ios');})();
+</script>
+⟪block:home-cards⟫<script>
+(function(){try{
+var f=new Intl.DateTimeFormat('en-CA',{timeZone:'⟪home.tz⟫',year:'numeric',month:'2-digit',day:'2-digit'});
+var today=f.format(new Date());var t0=Date.parse(today+'T00:00:00Z'),dep=Date.parse('⟪trip.start⟫T00:00:00Z');
+var n=Math.round((dep-t0)/864e5),cd=document.getElementById('cd'),txt;
+var port=⟪home.portMap⟫;
+if(n>1)txt='還有 '+n+' 天出發';else if(n===1)txt='明天出發';else if(n===0)txt='⟪home.departText⟫';
+else if(n>=⟪home.midLastN⟫)txt='第 '+(1-n)+' 天・今天在'+port[today];else if(n===⟪home.lastN⟫)txt='⟪home.returnText⟫';else txt='旅程結束，辛苦了';
+cd.textContent=txt;
+try{if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone)document.getElementById('a2hs').hidden=true;}catch(e){}
+[].forEach.call(document.querySelectorAll('#route li'),function(li){if(li.getAttribute('data-d')===today)li.className+=' now';});
+}catch(e){}})();
+</script>
+</div>
+<script>
+/* 管理導航：僅 sessionStorage 有 admin_ok 才建出「管理首頁」連結（無旗標時 DOM 不存在） */
+try{if(sessionStorage.getItem('admin_ok')==='1'){var a=document.createElement('a');a.href='https://a4623671.github.io/trips-hub/';a.textContent='‹‹ 管理首頁';a.style.cssText='position:fixed;top:14px;left:14px;background:rgba(16,41,63,.55);color:#fff;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.2)';document.body.appendChild(a);}}catch(e){}
+</script>
+<dialog class="inst-d" id="inst-d" aria-labelledby="inst-h"><div class="hd"><img src="images/⟪app.icon⟫-180.png" alt=""><div><h2 id="inst-h">把⟪app.shortName⟫裝到手機</h2><p>裝好後從主畫面的圖示打開，像 app 一樣全螢幕。</p></div></div><ol id="inst-steps"></ol><div class="ft"><button type="button" id="inst-x">知道了</button></div></dialog>
+<script>
+/* 安裝到手機：Android Chrome 有 beforeinstallprompt 就直接跳安裝；沒有（iPhone、剛刪掉、別的瀏覽器）就顯示步驟 */
+(function(){
+var b=document.getElementById('inst-b'),d=document.getElementById('inst-d'),ev=null,ua=navigator.userAgent||'';
+var ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/i.test(ua);
+var inApp=/Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua),sam=/SamsungBrowser/i.test(ua);
+function standalone(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}catch(e){return false;}}
+function hide(){b.hidden=true;var t=document.getElementById('a2hs');if(t)t.hidden=true;}
+if(standalone())return hide();
+if(ios||and)b.hidden=false;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;b.hidden=false;});
+addEventListener('appinstalled',function(){ev=null;hide();});
+if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(function(a){if(a&&a.length)hide();}).catch(function(){});
+function steps(){
+ if(inApp)return ios?['點右下或右上的 <b class="k">⋯</b>，選「用 Safari 開啟」','在 Safari 再按一次「安裝到手機」']:['點右上角 <b class="k">⋮</b>，選「用 Chrome 開啟」','在 Chrome 再按一次「安裝到手機」'];
+ if(ios)return['點下方分享鈕 <b class="k">⬆︎</b>（iOS 26 先點右下 <b class="k">⋯</b> 再點「分享」）','往下找「加入主畫面」','右上角按「新增」'];
+ if(sam)return['點下方選單 <b class="k">≡</b>','選「加入頁面至」→「主螢幕」'];
+ return['點右上角 <b class="k">⋮</b>','選「安裝應用程式」或「加到主畫面」','按「安裝」'];
+}
+b.onclick=function(){
+ if(ev){var e=ev;ev=null;e.prompt();(e.userChoice||Promise.resolve({})).then(function(r){if(r&&r.outcome==='accepted')hide();});return;}
+ document.getElementById('inst-steps').innerHTML=steps().map(function(s){return'<li>'+s+'</li>';}).join('');
+ if(d.showModal)d.showModal();else d.setAttribute('open','');
+};
+document.getElementById('inst-x').onclick=function(){if(d.close)d.close();else d.removeAttribute('open');};
+d.addEventListener('click',function(e){if(e.target===d&&d.close)d.close();});
+})();
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register("sw.js").catch(function(){});});</script>
+<script src="site-info.js?v=20261216-tax" data-ver="20261220-recap" defer></script>
+<script src="offline-pack.js?v=20261215-del"></script>
+<script>
+(function(){
+var b=document.getElementById('dl-b'),t=document.getElementById('dl-t'),s=document.getElementById('dl-s'),ic=document.getElementById('dl-ic'),fill=document.getElementById('dl-fill'),busy=false;
+var ICON={dl:'M12 4v11M7 10l5 5 5-5M5 20h14',ok:'M5 12.5l4.5 4.5L19 7.5',retry:'M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5'};
+function when(ts){var d=new Date(ts);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+/* label 按鈕字、note 下方小字、kind: ok／warn／''、icon、disabled */
+var SHORT={'整站離線':'離線版','已可離線':'','更新離線版':'更新','補齊離線檔':'補齊','重試下載':'重試'};
+/* 首頁右上收小：平常只留圖示或兩個字；說明小字只在第一次下載、出問題或下載中才顯示，其他時候放在按鈕的提示裡 */
+function paint(label,note,kind,icon,disabled){var sh=SHORT.hasOwnProperty(label)?SHORT[label]:label,upd=label==='更新離線版'&&kind!=='warn';
+ t.textContent=sh;s.textContent=note||'';b.className=(kind||'')+(sh?'':' ico')+(upd?' new':'');
+ s.className=(kind==='ok'||upd)?'quiet':'';
+ b.setAttribute('aria-label',label);b.title=label+(note?'：'+note:'');
+ ic.setAttribute('d',ICON[icon||'dl']);b.disabled=!!disabled;b.hidden=false;if(!busy)fill.style.width='0';}
+function mb(n){return n<1e5?'不到 0.1 MB':'約 '+OfflinePack.mb(n)+' MB';}
+function extra(st){return st.skipped?'，'+st.skipped+' 張圖庫照片需連網':'';}
+function show(st){
+ if(st.state==='unsupported'){b.hidden=true;s.className='';s.textContent='這個瀏覽器不能離線使用，請改用 Chrome 或 Safari';return;}
+ if(st.state==='none'){
+  if(st.online===false)return paint('整站離線','現在沒有網路，連網後再下載','', 'dl',true);
+  return paint('整站離線','整站約 '+OfflinePack.mb(st.sizeAll||0)+' MB，建議連 Wi-Fi');}
+ var at=st.meta&&st.meta.at?when(st.meta.at)+' 下載':'';
+ if(st.state==='ready')return paint('已可離線',at+'・'+st.total+' 個檔案都在手機'+extra(st),'ok','ok');
+ if(st.state==='update'){
+  var gap=st.missing.length&&st.updateCount===st.missing.length;
+  return paint(gap?'補齊離線檔':'更新離線版',(gap?'還有 '+st.missing.length+' 個檔案沒存到':at+'・有新版')+'，'+mb(st.updateBytes),gap?'warn':'',gap?'retry':'dl');}
+ if(st.state==='partial')return paint('補齊離線檔','已存 '+st.have+'/'+st.total+' 個'+(st.online?'':'，連網後再補'),'warn','retry',!st.online);
+}
+var x=document.getElementById('dl-x');
+function refresh(){OfflinePack.status().then(function(st){x.hidden=busy||!st||st.state==='none'||st.state==='unsupported';show(st);}).catch(function(){x.hidden=true;paint('整站離線','');});}
+x.addEventListener('click',function(){
+ if(busy||!confirm('刪除手機裡的離線資料？\n刪掉後沒網路就打不開網站，有網路時照常使用，要離線可以再下載。'))return;
+ OfflinePack.clear().then(function(){s.className='';s.textContent='已刪除離線資料';refresh();}).catch(function(){s.className='';s.textContent='刪除失敗，請再試一次';});
+});
+b.addEventListener('click',function(){
+ if(busy)return;
+ if(b.classList.contains('ok')){s.className='';s.textContent='正在逐一確認…';refresh();return;}
+ busy=true;x.hidden=true;paint('準備中','正在讀取檔案清單','run','dl',true);fill.style.width='3%';
+ OfflinePack.download(function(p){
+  var pct=p.totalBytes?Math.min(100,Math.round(p.bytes/p.totalBytes*100)):100;
+  fill.style.width=Math.max(3,pct)+'%';t.textContent='下載中 '+pct+'%';
+  s.textContent=p.total?'已存 '+p.done+' / '+p.total+' 個檔案・'+OfflinePack.mb(p.bytes)+' / '+OfflinePack.mb(p.totalBytes)+' MB':'檔案都是最新，正在逐一確認';
+ }).then(function(r){
+  fill.style.width='100%';
+  return new Promise(function(ok){setTimeout(function(){ok(r);},450);});
+ }).then(function(r){
+  busy=false;x.hidden=false;
+  var note=(r.dataOk<r.dataTotal?'，排程資料 '+r.dataOk+'/'+r.dataTotal+' 份':'')+extra(r);
+  if(r.missing.length)return paint('補齊離線檔','已存 '+r.have+'/'+r.total+' 個，再按一次補齊'+note,'warn','retry');
+  if(r.stale)return paint('更新離線版','已可離線；'+r.stale+' 個檔案伺服器還沒換新，幾分鐘後再按'+note,'ok','dl');
+  paint('已可離線','剛剛下載・'+r.total+' 個檔案都在手機'+note,'ok','ok');
+ }).catch(function(e){busy=false;paint('重試下載',(e&&e.message)||'請連上網路再試一次','warn','retry');});
+});
+refresh();
+})();
+</script>
+<script src="img-zoom.js?v=20261211-1" defer></script>
+<script src="site-update.js?v=20261220-upd" defer></script>
+</body>
+</html>

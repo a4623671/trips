@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>緊急資訊・⟪app.shortName⟫</title>
+<meta name="theme-color" content="⟪app.color⟫">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/⟪app.icon⟫-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="images/⟪app.icon⟫-32.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#f2f5f8;color:#1f2d3a;line-height:1.65}
+.topbar{background:#fff;border-bottom:1px solid #d9e2ea;padding:10px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.topbar a{color:#10293f;text-decoration:none;font-weight:700}
+.hero{background:linear-gradient(135deg,#8a1c1c,#c2410c);color:#fff;padding:18px 16px}
+.hero h1{font-size:21px}.hero p{font-size:13px;opacity:.95;margin-top:4px}
+.wrap{padding:12px 12px 60px;max-width:760px;margin:0 auto}
+.box{background:#fff;border:1px solid #d9e2ea;border-radius:14px;padding:12px 14px;margin:12px 0}
+.box h2{font-size:17px;margin-bottom:8px;color:#10293f}
+.call{display:flex;align-items:center;gap:12px;border:1px solid #e3e8ee;border-radius:12px;padding:10px 12px;margin:8px 0;text-decoration:none;color:inherit;background:#fbfcfd}
+.call b{font-size:26px;font-variant-numeric:tabular-nums;color:#b91c1c;min-width:64px;line-height:1.1}
+.call span{font-size:14px}
+.call small{display:block;color:#5b6b7c;font-size:12.5px}
+.call.big b{font-size:34px}
+.call.col{flex-direction:column;align-items:flex-start;gap:2px}
+.n{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.n a{color:#0a5c8a}
+p,li{font-size:14px}
+ul{padding-left:18px}li{margin:4px 0}
+.muted{color:#5b6b7c;font-size:12.5px}
+.ja{font-size:18px;font-weight:800}
+.mine label{display:block;font-size:13.5px;font-weight:700;margin-top:8px}
+.mine input{width:100%;font-size:16px;padding:8px 10px;border:1px solid #c8d3de;border-radius:9px;margin-top:3px}
+.mine .saved{font-size:12px;color:#15803d;min-height:16px}
+.src{font-size:12px;color:#5b6b7c;overflow-wrap:anywhere}
+.src a{color:#0a5c8a}
+@media (prefers-color-scheme:dark){body{background:#0c1a2a;color:#eaf1f8}.topbar,.box{background:#132a42;border-color:rgba(255,255,255,.12)}.topbar a,.box h2{color:#eaf1f8}.call{background:#0f2033;border-color:rgba(255,255,255,.12)}.call b{color:#ff8a7a}.call small,.muted,.src{color:#8fa3b8}.n a,.src a{color:#7cc4ef}.mine input{background:#0f2033;color:#eaf1f8;border-color:rgba(255,255,255,.2)}}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">‹ 首頁</a></div>
+<div class="hero"><h1>🆘 緊急資訊</h1><p>按「整站離線」存進手機後，沒網路也打得開。電話號碼可以直接點來撥。</p></div>
+<div class="wrap">
+
+<div class="box">
+<h2>日本緊急電話</h2>
+<a class="call big" href="tel:110"><b>110</b><span>警察<small>被偷、被搶、車禍、走失</small></span></a>
+<a class="call big" href="tel:119"><b>119</b><span>救護車・消防<small>急病、受傷、火災</small></span></a>
+<a class="call col" href="tel:+81-50-3816-2787"><b class="n" style="font-size:20px;min-width:0">050-3816-2787</b><span>日本政府觀光局訪日旅客熱線<small>24 小時，有中文。生病、受傷、遇到災害不知道找誰時可以問</small></span></a>
+<p class="muted">用台灣手機漫遊打熱線，前面改成 +81-50-3816-2787。</p>
+</div>
+
+⟪block:emergency-office⟫<div class="box mine">
+<h2>自己填（只存在這支手機）</h2>
+<p class="muted">出發前把出團資料和保單上的電話填進來，需要時不用翻文件。</p>
+<label>旅行社緊急聯絡電話<input id="m-agency" inputmode="tel" autocomplete="off"></label>
+<label>保險公司海外急難電話<input id="m-ins" inputmode="tel" autocomplete="off"></label>
+<label>同行家人手機（可填多個）<input id="m-family" autocomplete="off"></label>
+<div class="saved" id="m-saved"></div>
+</div>
+
+⟪block:emergency-ship⟫<div class="box">
+<h2>給對方看的日文</h2>
+<p class="ja">助けてください。</p><p class="muted">請幫幫我。</p>
+<p class="ja" style="margin-top:6px">救急車を呼んでください。</p><p class="muted">請叫救護車。</p>
+<p class="ja" style="margin-top:6px">警察を呼んでください。</p><p class="muted">請叫警察。</p>
+<p class="ja" style="margin-top:6px">台湾から来ました。日本語が話せません。</p><p class="muted">我從台灣來，不會說日文。</p>
+</div>
+
+⟪block:emergency-sources⟫</div>
+<script>
+(function(){
+ var K='⟪ls⟫ok_emergency_mine_v1',d={};try{d=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}
+ ['m-agency','m-ins','m-family'].forEach(function(id){var el=document.getElementById(id);if(!el)return;el.value=d[id]||'';
+  el.addEventListener('input',function(){d[id]=el.value;try{localStorage.setItem(K,JSON.stringify(d));document.getElementById('m-saved').textContent='已存在這支手機';}catch(e){document.getElementById('m-saved').textContent='這個瀏覽器存不了，請另外記下來';}});});
+})();
+</script>
+<script src="site-info.js?v=20261211-ux2" data-ver="20261211-ux2" data-anchor=".topbar" defer></script>
+<script src="img-zoom.js?v=20261211-1" defer></script>
+<script src="site-update.js?v=20261220-upd" defer></script>
+</body>
+</html>

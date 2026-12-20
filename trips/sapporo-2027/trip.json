@@ -1,0 +1,97 @@
+{
+  "id": "sapporo-2027",
+  "features": {
+    "shopping": false,
+    "guidePages": false,
+    "shipNav": false,
+    "cardIntro": false,
+    "cruise": false
+  },
+  "offlineData": [
+    "https://raw.githubusercontent.com/a4623671/cruise-votes/main/trips/sapporo-2027/plan.json",
+    "https://raw.githubusercontent.com/a4623671/cruise-votes/main/trips/sapporo-2027/votes.json",
+    "https://raw.githubusercontent.com/a4623671/cruise-votes/main/trips/sapporo-2027/comments.json",
+    "https://raw.githubusercontent.com/a4623671/cruise-votes/main/trips/sapporo-2027/geo.json",
+    "https://raw.githubusercontent.com/a4623671/cruise-votes/main/trips/sapporo-2027/images.json",
+    "https://raw.githubusercontent.com/a4623671/cruise-votes/main/trips/sapporo-2027/proposals.json"
+  ],
+  "cache": {
+    "prefix": "spk"
+  },
+  "data": {
+    "rawBase": "https://raw.githubusercontent.com/a4623671/cruise-votes/main/trips/sapporo-2027/",
+    "api": "https://api.github.com/repos/a4623671/cruise-votes/contents/trips/sapporo-2027/",
+    "apiPath": "/repos/a4623671/cruise-votes/contents/trips/sapporo-2027/",
+    "route": "trip/sapporo-2027/"
+  },
+  "sync": {
+    "keyName": "okinawa_sync_key_v1"
+  },
+  "app": {
+    "name": "札幌十日遊",
+    "shortName": "札幌",
+    "color": "#1d3557",
+    "icon": "app-icon-spk",
+    "url": "https://a4623671.github.io/trips/sapporo-2027/",
+    "title": "札幌十日遊（2027/2/12–2/21）",
+    "nickname": "札幌十日遊",
+    "offlineTitle": "札幌十日遊・離線行程",
+    "planTitle": "行程排程板・札幌（2027/2/12–21）",
+    "prepTitle": "札幌行前準備清單"
+  },
+  "ls": "sapporo-2027:",
+  "itin": {
+    "defaultDay": "2027-02-12",
+    "homeTzDays": "false",
+    "routeLine": "2027/2/12 出發 → 札幌 → 2/21 回台灣",
+    "filePrefix": "札幌",
+    "frameTitle": "札幌行程詳情",
+    "startLabel": "2/12",
+    "drvShipJa": "",
+    "introPlace": "{sapporo:'札幌'}",
+    "offlineHead": "札幌十日遊",
+    "offlineNote": "時間為日本當地時間",
+    "souvPn": "{sapporo:'❄️ 札幌'}",
+    "souvKeys": "['sapporo']"
+  },
+  "home": {
+    "emergencySub": "110／119、走散怎麼辦",
+    "eyebrow": "SAPPORO・2027/2/12–2/21",
+    "routeLabel": "行程",
+    "offlineHeading": "沒網路也能開",
+    "tz": "Asia/Taipei",
+    "portMap": "{'2027-02-13':'札幌','2027-02-14':'札幌','2027-02-15':'札幌','2027-02-16':'札幌','2027-02-17':'札幌','2027-02-18':'札幌','2027-02-19':'札幌','2027-02-20':'札幌'}",
+    "departText": "今天出發",
+    "midLastN": -8,
+    "lastN": -9,
+    "returnText": "今天回台灣"
+  },
+  "days": {
+    "lastIndex": 9
+  },
+  "trip": {
+    "start": "2027-02-12"
+  },
+  "plan": {
+    "deadline": "2027-02-05T22:00:00+08:00",
+    "catalogSections": "[]",
+    "geoBox": "{sapporo:'141.15,42.90,141.55,43.20'}",
+    "geoHints": "{sapporo:['札幌','北海道']}",
+    "placeNames": "{sapporo:'❄️札幌'}",
+    "dayColors": "{'2027-02-12':'#64748b','2027-02-13':'#e05307','2027-02-14':'#1b6f9e','2027-02-15':'#7a3fa0','2027-02-16':'#0e6e5a','2027-02-17':'#b45309','2027-02-18':'#2563eb','2027-02-19':'#be185d','2027-02-20':'#15803d','2027-02-21':'#475569'}"
+  },
+  "recap": {
+    "featLabel": "特色",
+    "jpDaysLabel": "在日本的日子",
+    "stopsLabel": "個走過的點"
+  },
+  "terms": {
+    "gather": "出發",
+    "gatherPoint": "出發地點",
+    "verifyNote": "出發前請再確認營業時間",
+    "tourModes": "每段移動可以選步行、計程車或公車，時間會跟著重算。",
+    "tourGobar": "旅途中這條一直在上面：現在在哪、下一站幾點。點一下跳到那張卡。",
+    "tourFab": "右下角這顆點開有：地圖、定位、備忘錄和更多。紅色數字＝今天待辦的備忘。",
+    "tourMore": "緊急資訊、分帳、精簡模式、字體大小、深色模式、回台禁帶。"
+  }
+}

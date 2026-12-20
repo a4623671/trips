@@ -1,0 +1,1 @@
+    ["/repos/a4623671/okinawa-cruise-2026/contents/guide.html", "publish-guide"],

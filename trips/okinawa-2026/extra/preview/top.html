@@ -1,0 +1,102 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>頂部設計方向 A／B</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#d9dde3;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:430px;margin:0 auto;padding:14px 0 40px}
+.lab{font:700 14px/1.4 sans-serif;color:#333;padding:10px 14px 8px}
+.lab small{display:block;font-weight:400;color:#555}
+.phone{max-width:392px;margin-left:auto!important;margin-right:auto!important;border-radius:18px;overflow:hidden;margin:0 8px 26px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.num{font-variant-numeric:tabular-nums}
+
+/* ===== 共用結構 ===== */
+.s .bar{display:flex;align-items:center;gap:6px;padding:10px 14px 4px}
+.s .back{display:flex;align-items:center;gap:2px;font-size:13px;font-weight:700;text-decoration:none}
+.s .back svg{width:16px;height:16px}
+.s .ttlrow{padding:0 14px 10px}.s .ttl{font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
+.s .acts{display:flex;align-items:center;gap:6px;padding:0 14px 12px}
+.s .btn{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 10px;white-space:nowrap;flex:none;border-radius:10px;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.s .btn.pri{background:var(--ink);color:var(--onink);border-color:var(--ink)}
+.s .btn.ic{width:32px;padding:0;justify-content:center}
+.s .sp{flex:1}
+.s .count{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.s .count .big{font-size:26px;font-weight:800;color:var(--accent);line-height:1}
+.s .count .t{font-size:13px;font-weight:700;color:var(--muted)}
+.s .count .t b{color:var(--ink);font-size:14px}
+.s .chip{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 10px;border-radius:15px;font-size:12.5px;font-weight:700;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.s .chip svg{width:14px;height:14px}
+.s .days{display:flex;padding:0 6px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.s .day{flex:1;text-align:center;padding:10px 0 9px;position:relative;color:var(--muted)}
+.s .day b{display:block;font-size:15px;font-weight:800}
+.s .day small{font-size:11.5px}
+.s .day.on{color:var(--ink)}
+.s .day.on::after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--accent)}
+.s .day.past{opacity:.55}
+.s .body{padding:14px 12px 18px;background:var(--bg)}
+.s .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.s .head{padding:14px 16px 12px}
+.s .kick{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+.s .head h2{font-size:22px;font-weight:800;margin-top:2px;color:var(--ink)}
+.s .head h2 span{font-weight:700;color:var(--muted);font-size:15px;margin-left:6px}
+.s .times{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.s .times div{padding:9px 0 10px;text-align:center}
+.s .times div+div{border-left:1px solid var(--line)}
+.s .times small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.s .times b{font-size:17px;font-weight:800;color:var(--ink)}
+.s .times .key{background:var(--keybg)}
+.s .times .key small,.s .times .key b{color:var(--accent)}
+.s .wx{border-top:1px solid var(--line);padding:12px 16px 13px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
+.s .wx .temp{grid-row:span 2;font-size:28px;font-weight:800;line-height:1;color:var(--ink)}
+.s .wx .temp small{font-size:15px;color:var(--muted);font-weight:700}
+.s .wx .l1{font-size:13px;font-weight:700;color:var(--ink)}
+.s .wx .l2{font-size:12.5px;color:var(--muted)}
+.s .wx .foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:9px;border-top:1px dashed var(--line)}
+.s .ok{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--good)}
+.s .ok::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--good)}
+.s .more{font-size:12.5px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:2px}
+.s .more svg{width:14px;height:14px}
+.s .next{margin-top:14px;display:flex;gap:10px;align-items:flex-start}
+.s .rail{width:2px;align-self:stretch;background:var(--accent);opacity:.5;margin-left:8px;border-radius:2px}
+.s .stop{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.s .stop .k{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+.s .stop h3{font-size:16px;font-weight:800;color:var(--ink)}
+.s .stop p{font-size:12.5px;color:var(--muted)}
+
+/* ===== A 航海日誌（淺色） ===== */
+.A{--bg:#f4f0e8;--bg2:#fbf9f5;--card:#fffdf9;--ink:#13263d;--onink:#fff;--muted:#6f6a5f;--line:#e4dccd;--accent:#d9542b;--keybg:#fdf1ea;--good:#2f7d4f;background:var(--bg2);color:var(--ink)}
+.A .bar,.A .acts,.A .ttlrow{background:var(--bg2)}
+/* ===== B 夜航（深色） ===== */
+.B{--bg:#0c1a2a;--bg2:#0f2033;--card:#132a42;--ink:#eaf1f8;--onink:#0c1a2a;--muted:#8fa3b8;--line:rgba(255,255,255,.09);--accent:#f2b544;--keybg:rgba(242,181,68,.10);--good:#5cc98a;background:var(--bg2);color:var(--ink)}
+.B .btn{background:transparent}
+.B .btn.pri{background:var(--ink)}
+.B .chip{background:transparent}
+</style></head><body><div class="wrap">
+
+<script>
+var ic={
+back:'<svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',
+now:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
+doc:'<svg class="i" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>',
+dl:'<svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+help:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></svg>',
+aa:'<svg class="i" viewBox="0 0 24 24"><path d="M4 19l5-14 5 14M6 14h6M15 19l3-8 3 8M16 16.5h4"/></svg>',
+moon:'<svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
+bag:'<svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+wave:'<svg class="i" viewBox="0 0 24 24"><path d="M3 15c2 0 2-2 4.5-2S10 15 12 15s2.5-2 4.5-2 2.5 2 4.5 2M3 19c2 0 2-2 4.5-2S10 19 12 19s2.5-2 4.5-2 2.5 2 4.5 2M8 9l4-4 4 4"/></svg>',
+down:'<svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>'};
+function screen(k,name,note){return '<div class="lab">'+name+'<small>'+note+'</small></div><div class="phone s '+k+'">'+
+'<div class="bar"><a class="back">'+ic.back+'首頁</a><span class="sp"></span><span class="btn ic">'+ic.help+'</span><span class="btn ic">'+ic.aa+'</span><span class="btn ic">'+ic.moon+'</span></div>'+
+'<div class="ttlrow"><div class="ttl">喝光船長的蘭姆酒！沖繩5天4夜海盜宿醉團</div></div>'+
+'<div class="acts"><span class="btn pri">'+ic.now+'目前行程</span><span class="btn">'+ic.doc+'文字版</span><span class="btn">'+ic.dl+'下載</span></div>'+
+'<div class="count"><span class="t">出發倒數</span><span class="big num">5</span><span class="t">天</span><span class="sp"></span><span class="chip">'+ic.bag+'回台禁帶</span><span class="chip">'+ic.wave+'跳港標準</span></div>'+
+'<div class="days"><div class="day"><b class="num">12/16</b><small>基隆</small></div><div class="day"><b class="num">12/17</b><small>宮古島</small></div><div class="day on"><b class="num">12/18</b><small>那霸</small></div><div class="day"><b class="num">12/19</b><small>石垣島</small></div><div class="day"><b class="num">12/20</b><small>基隆</small></div></div>'+
+'<div class="body"><div class="card"><div class="head"><div class="kick">DAY 3</div><h2>那霸<span>12/18（五）</span></h2></div>'+
+'<div class="times num"><div><small>到港</small><b>07:00</b></div><div><small>下船</small><b>08:00</b></div><div class="key"><small>最晚上船</small><b>18:15</b></div><div><small>離港</small><b>19:00</b></div></div>'+
+'<div class="wx"><div class="temp num">25°<small>/21°</small></div><div class="l1">晴時多雲・降雨 29%</div><div class="l2 num">風 10–22 節・浪高 1.2m（湧浪 0.8m）</div><div class="foot"><span class="ok">靠港條件良好</span><span class="more">逐時預報'+ic.down+'</span></div></div></div>'+
+'<div class="next"><div class="rail"></div><div class="stop"><div class="k">08:00 下船</div><h3>安謝新港（那霸港新港ふ頭）</h3><p>碼頭照片、交通選擇照舊放在這張卡裡</p></div></div></div></div>'}
+document.write(screen('A','A．航海日誌（淺底）','米白紙感底色、深藍字；橘色只標最重要的「最晚上船」和今天。白天在戶外看得清楚。')+
+screen('B','B．夜航（深底）','整頁深藍、琥珀色重點；和現在的深藍最接近，晚上看不刺眼。'));
+</script>
+<p class="lab"><small>兩個方向的排版相同：時間改成四格、上船時間標出來、emoji 換成一致的線條圖示、天氣收成兩行。數字是 12/18 的示意。</small></p>
+</div></body></html>

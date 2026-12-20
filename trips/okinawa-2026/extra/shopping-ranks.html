@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>採買推薦排行｜沖繩郵輪</title>
+  <script>
+    const target = new URL("naha.html?area=shopping&v=20261119-rank-photos#ranks", location.href);
+    const category = new URLSearchParams(location.search).get("category");
+    if (category) target.searchParams.set("category", category);
+    location.replace(target);
+  </script>
+</head>
+<body>
+  <a href="naha.html?area=shopping&amp;v=20261119-rank-photos#ranks">開啟採買推薦排行</a>
+<script src="img-zoom.js?v=20261211-1" defer></script>
+<script src="site-update.js?v=20261220-upd" defer></script>
+</body>
+</html>

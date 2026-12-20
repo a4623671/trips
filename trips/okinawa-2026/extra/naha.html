@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>沖繩郵輪｜三港行程與討論</title>
+  <link rel="stylesheet" href="naha.css?v=20261211-ux2">
+  <link id="board-style" rel="stylesheet" href="trip-board.css?v=20261211-ui">
+  <script>/* 網址加 ?debug 時把錯誤顯示在畫面上，方便手機回報 */
+  if (/[?&]debug/.test(location.search)) { const show = t => { let b = document.getElementById("okc-debug"); if (!b) { b = document.createElement("pre"); b.id = "okc-debug"; b.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:40vh;overflow:auto;margin:0;padding:8px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap"; document.documentElement.append(b); } b.textContent += t + "\n"; };
+    addEventListener("error", e => show("錯誤：" + e.message + " @" + (e.filename || "").split("/").pop() + ":" + e.lineno + ":" + e.colno + (e.target && e.target.src && !e.message ? " 載不到 " + e.target.src : "")), true);
+    addEventListener("unhandledrejection", e => show("未處理：" + (e.reason && (e.reason.stack || e.reason.message) || e.reason))); }
+  </script>
+  <script src="trip-data.js?v=20261215-cloud" defer></script>
+  <script src="trip-timing.js" defer></script>
+  <script src="naha-plan.js?v=20261216-board15" defer></script>
+  <script src="naha-content.js?v=20261216-board15" defer></script>
+  <script src="naha-shopping-names.js?v=20261116-ports-r4" defer></script>
+  <script src="trip-catalog-locations.js?v=20261117-ports-r8" defer></script>
+  <script src="shopping-photos.js?v=20261208-zone" defer></script>
+  <script src="shopping-ranks-data.js?v=20261208-zone" defer></script>
+  <script src="naha-catalog.js?v=20261211-prices" defer></script>
+  <script src="trip-board-ui.js?v=20261117-ports-r12" defer></script>
+  <script src="shopping-ranks.js?v=20261208-zone" defer></script>
+  <script src="shopping-price-list.js?v=20261211-r3" defer></script>
+  <script src="shopping-prices.js?v=20261208-zone" defer></script>
+  <script src="rename-user.js?v=20261215-rename" defer></script>
+  <script src="naha.js?v=20261215-rename" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="index.html">‹ 首頁</a>
+      <div class="top-actions">
+        <button id="identity-button" class="quiet" type="button">目前身分</button>
+        <button id="settings-button" class="quiet" type="button" data-trip-sync hidden>共用設定</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="port-page" class="shell" data-view="discussion">
+    <div class="trip-navigation">
+      <nav class="ports" aria-label="停靠港口">
+        <a href="naha.html?port=miyako#discussion" data-port="miyako">宮古島<span>12/17</span></a>
+        <a href="naha.html#discussion" data-port="naha" aria-current="page">那霸<span>12/18</span></a>
+        <a href="naha.html?port=ishigaki#discussion" data-port="ishigaki">石垣島<span>12/19</span></a>
+      </nav>
+
+      <nav class="views" aria-label="港口頁面">
+        <a href="#discussion" data-view="discussion" aria-current="page">攻略投票</a>
+        <a href="#schedule" data-view="schedule">排程</a>
+      </nav>
+    </div>
+    <nav class="views market-nav" hidden aria-label="採買專區">
+      <a href="?area=shopping#discussion" data-view="discussion">找商品</a>
+      <a href="?area=shopping#ranks" data-view="ranks">推薦排行</a>
+      <a href="?area=shopping#shopping" data-view="shopping">我的採買 <span id="shop-count" hidden></span></a>
+    </nav>
+
+    <div id="sync-banner" class="notice sync-banner" hidden>
+      <p id="sync-message"></p>
+      <button id="sync-button" class="button compact" type="button" hidden>再試一次</button>
+    </div>
+    <p id="notice" class="sr-only" role="status" aria-live="polite"></p>
+
+    <section id="itinerary" class="pane board-theme" aria-labelledby="itinerary-heading">
+      <div class="section-head">
+        <h1 id="itinerary-heading">那霸行程</h1>
+        <a id="final-link" class="text-link" href="final.html?day=2026-12-18">岸上觀光定稿 ↗</a>
+      </div>
+      <div class="dayinfo">
+        <p class="day-meta"><time id="port-date" datetime="2026-12-18">12/18 星期五</time><span id="plan-stage">行程載入中</span></p>
+        <dl class="day-times">
+          <div><dt>下船</dt><dd id="off-time">—</dd></div>
+          <div class="return-time"><dt>最晚回船</dt><dd id="return-time">—</dd></div>
+          <div><dt>啟航</dt><dd id="depart-time">19:00</dd></div>
+        </dl>
+        <a id="port-pier" class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=26.2364909%2C127.6777349" target="_blank" rel="noopener">安謝新港・碼頭地圖 ↗</a>
+      </div>
+      <div id="plan-highlights" class="plan-highlights" hidden></div>
+      <p id="plan-status" class="muted" role="status">正在讀取那霸的行程…</p>
+      <div id="timeline" class="timeline" aria-label="停靠站順序"></div>
+      <div class="pane-links">
+        <a href="#schedule">編輯排程</a>
+        <a href="#discussion">看攻略和影片</a>
+      </div>
+    </section>
+
+    <section id="schedule" class="pane" aria-labelledby="schedule-heading" hidden>
+      <div class="section-head">
+        <h1 id="schedule-heading">當天排程</h1>
+        <a id="schedule-full" class="text-link frame-link" href="naha.html?full=1#schedule" target="_blank" rel="noopener">全螢幕排程 ↗</a>
+      </div>
+      <div class="schedule-frame-slot">
+        <iframe id="schedule-frame" class="view-frame" data-src="plan.html?v=20261209-ux" title="共用行程排程板" allow="clipboard-write"></iframe>
+      </div>
+    </section>
+
+    <section id="discussion" class="pane" aria-labelledby="discussion-heading" hidden>
+      <div class="section-head">
+        <h1 id="discussion-heading">完整項目清單</h1>
+        <a id="catalog-ranks" class="text-link" data-view="ranks" href="?area=shopping&amp;v=20261118-photo-zoom#ranks" hidden>推薦排行 ↗</a>
+      </div>
+      <div id="catalog-tools" hidden>
+        <label class="sr-only" for="catalog-query">搜尋完整項目</label>
+        <input id="catalog-query" class="catalog-search" type="search" placeholder="搜尋項目、店家或頻道" autocomplete="off">
+        <div class="filters catalog-quick" role="group" aria-label="快速篩選">
+          <button type="button" data-catalog-filter="all" aria-pressed="true">全部</button>
+          <button id="catalog-yt" type="button" aria-pressed="false">YT 推薦</button>
+        </div>
+        <div class="catalog-groups">
+          <section class="catalog-group" aria-labelledby="catalog-places-title">
+            <h2 id="catalog-places-title">找地點</h2>
+            <div id="catalog-places" class="filters" role="group" aria-label="地點類別"></div>
+          </section>
+          <section class="catalog-group" aria-labelledby="catalog-products-title">
+            <h2 id="catalog-products-title">找伴手禮</h2>
+            <div id="catalog-products" class="filters" role="group" aria-label="伴手禮類別"></div>
+          </section>
+        </div>
+        <section id="catalog-types" aria-labelledby="catalog-types-title" hidden>
+          <h2 id="catalog-types-title">品項快找</h2>
+          <div id="catalog-type-choices" role="group" aria-label="細項分類"></div>
+        </section>
+        <div class="catalog-options">
+          <button id="catalog-store" class="store-trigger" aria-haspopup="dialog" aria-controls="store-dialog" type="button" value="">所有店家</button>
+          <label><input id="catalog-mine" type="checkbox"> 只看我投的</label>
+          <label><input id="catalog-sort" type="checkbox"> 票數優先</label>
+        </div>
+      </div>
+      <p id="catalog-status" class="muted catalog-status" role="status">正在讀取完整項目…</p>
+      <button id="catalog-retry" class="button secondary" type="button" hidden>重新讀取</button>
+      <div id="catalog-items" class="catalog-grid"></div>
+      <nav id="catalog-pages" class="catalog-pages" aria-label="項目清單頁數" hidden>
+        <button id="catalog-prev" class="button secondary" type="button">上一頁</button>
+        <span id="catalog-page"></span>
+        <button id="catalog-next" class="button secondary" type="button">下一頁</button>
+      </nav>
+    </section>
+
+    <section id="ranks" class="pane ranks-page" aria-labelledby="ranks-heading" hidden>
+      <h1 id="ranks-heading">採買推薦排行</h1>
+      <p id="ranks-load-status" class="muted" role="status" hidden></p>
+      <div class="rank-panel">
+        <p class="rank-step">① 想買什麼</p>
+        <div class="filters rank-groups" id="rank-groups" role="group" aria-label="商品分類"></div>
+        <p class="rank-step">② 看誰的推薦</p>
+        <div class="filters rank-sources" id="rank-sources" role="group" aria-label="榜單來源">
+          <button type="button" data-source="video" aria-pressed="true">YouTuber 推薦</button>
+          <button type="button" data-source="taiwan" aria-pressed="false">網友推薦</button>
+        </div>
+      </div>
+      <p class="muted" id="rank-focus"></p>
+      <div class="filters rank-zones" id="rank-zones" role="group" aria-label="台灣電壓分區" hidden>
+        <button type="button" data-zone="direct" aria-pressed="true">✅ 可直接用<span></span></button>
+        <button type="button" data-zone="check" aria-pressed="false">⚠️ 需變壓器／有疑慮<span></span></button>
+      </div>
+      <p class="muted rank-zone-note" id="rank-zone-note" hidden>❌ 不建議帶回；⚠️ 要接降壓器，容量須大於電器瓦數；❔ 規格查不到，買前看盒上標示。</p>
+      <ol id="rank-list" class="rank-list" aria-label="推薦排行前 30 名"></ol>
+      <details class="ranks-method">
+        <summary>榜單怎麼整理</summary>
+        <p>YouTuber 榜依影片能否對到單品、是否有實物介紹，以及沖繩行程中的實用性排序。網友推薦榜採用公開的實買分享、試用心得和旅遊編輯選物，優先考慮能辨認品項及行前採買的實用性。兩榜均為本站編輯選物，名次代表瀏覽順序。</p>
+      </details>
+    </section>
+
+    <section id="shopping" class="pane" aria-labelledby="shopping-heading" hidden>
+      <div class="section-head">
+        <h1 id="shopping-heading">我的採買</h1>
+        <div class="shopping-tools">
+          <a id="shop-browse" class="button secondary" href="?area=shopping#discussion">選商品</a>
+        </div>
+      </div>
+      <form id="shop-note-form" class="shop-note-form">
+        <input id="shop-note" aria-label="自訂採買品項" placeholder="想買什麼？例如：眼藥水 2 盒" maxlength="100" required>
+        <button class="button secondary" type="submit">記一筆</button>
+      </form>
+      <div id="shop-note-matches" class="shop-note-matches" role="group" aria-label="選商品並帶入照片" hidden></div>
+      <div id="shop-progress" class="shop-progress" hidden>
+        <strong id="shop-summary" role="status"></strong>
+        <label><input id="shop-pending" type="checkbox">只看待買</label>
+      </div>
+      <div id="shopping-list"></div>
+    </section>
+
+    <footer class="page-footer">
+      <span id="data-status">正在讀取共用資料</span>
+      <button id="reload-data" class="quiet" type="button">更新資料</button>
+    </footer>
+    <noscript><p><a href="guide.html">開啟完整討論清單</a> · <a href="plan.html">開啟排程板</a></p></noscript>
+  </main>
+
+  <iframe id="discussion-frame" data-src="guide.html" title="項目資料" tabindex="-1" aria-hidden="true" hidden></iframe>
+
+  <dialog id="store-dialog" aria-labelledby="store-title">
+    <header class="store-head">
+      <h2 id="store-title" tabindex="-1">選擇店家</h2>
+      <button type="button" class="quiet" data-close aria-label="關閉店家篩選">關閉</button>
+    </header>
+    <input id="store-query" type="search" placeholder="搜尋店家名稱" aria-label="搜尋店家名稱">
+    <div id="store-options" role="group" aria-label="店家選項"></div>
+  </dialog>
+
+  <dialog id="rank-photo-dialog" aria-labelledby="rank-photo-title">
+    <div class="dialog-heading">
+      <h2 id="rank-photo-title">商品照</h2>
+      <button class="quiet" type="button" data-close autofocus>關閉</button>
+    </div>
+    <img id="rank-photo-large" alt="">
+    <p id="rank-photo-error" class="muted" role="status" hidden>暫時無法載入商品照。</p>
+    <p id="rank-photo-caption" class="muted" hidden></p>
+    <a id="rank-photo-source" class="text-link" target="_blank" rel="noopener" hidden>查看照片來源 ↗</a>
+  </dialog>
+
+  <dialog id="catalog-dialog" aria-labelledby="catalog-title">
+    <div class="dialog-heading">
+      <h2 id="catalog-title">項目介紹</h2>
+      <button class="quiet" type="button" data-close>關閉</button>
+    </div>
+    <button id="catalog-shopping-toggle" class="button" type="button" hidden>加入採買</button>
+    <div id="catalog-detail"></div>
+    <div id="catalog-detail-actions" class="card-actions"></div>
+  </dialog>
+
+  <dialog id="name-dialog" aria-labelledby="name-title">
+    <form id="name-form">
+      <h2 id="name-title">選擇身分</h2>
+      <p class="muted">名字會綁定這支手機。要改自己的名字，改好後按「改名」。</p>
+      <div id="recent-names" class="filters recent-names" role="group" aria-label="這台裝置用過的名字" hidden></div>
+      <label for="member-name">名字</label>
+      <input id="member-name" name="member" placeholder="例如：小林" maxlength="12" autocomplete="nickname" required>
+      <div class="dialog-actions">
+        <button class="button secondary" type="button" data-close>取消</button>
+        <button id="name-rename" class="button secondary" type="button" hidden>改名</button>
+        <button id="name-submit" class="button" type="submit">儲存名字</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="vote-confirm-dialog" aria-labelledby="vote-confirm-title">
+    <form id="vote-confirm-form">
+      <h2 id="vote-confirm-title">確認投票</h2>
+      <p id="vote-confirm-item"></p>
+      <div class="dialog-actions">
+        <button class="button secondary" type="button" data-close>取消</button>
+        <button id="vote-confirm-submit" class="button" type="submit">投一票</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="comment-dialog" aria-labelledby="comment-title">
+    <div class="dialog-heading">
+      <h2 id="comment-title">留言</h2>
+      <button class="quiet" type="button" data-close>關閉</button>
+    </div>
+    <div id="comments-list" class="comments-list"></div>
+    <form id="comment-form">
+      <label for="comment-input">你想說什麼？</label>
+      <textarea id="comment-input" rows="3" maxlength="140" required></textarea>
+      <div class="dialog-actions"><button id="comment-submit" class="button" type="submit">送出留言</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="schedule-dialog" aria-labelledby="schedule-title">
+    <form id="schedule-form">
+      <h2 id="schedule-title">排入那霸草稿</h2>
+      <p id="schedule-venue" class="muted"></p>
+      <div class="form-grid">
+        <label>時段
+          <select name="slot"><option value="morning">上午</option><option value="afternoon" selected>下午</option><option value="evening">晚上</option></select>
+        </label>
+        <label>停留分鐘
+          <input name="duration" type="number" inputmode="numeric" min="5" max="120" step="1" required>
+        </label>
+      </div>
+      <div id="schedule-preview" class="notice" role="status"></div>
+      <div class="dialog-actions">
+        <button class="button secondary" type="button" data-close>取消</button>
+        <button id="schedule-submit" class="button" type="submit">排入草稿</button>
+      </div>
+    </form>
+  </dialog>
+
+<script src="img-zoom.js?v=20261211-1" defer></script>
+<script src="site-update.js?v=20261220-upd" defer></script>
+</body>
+</html>
