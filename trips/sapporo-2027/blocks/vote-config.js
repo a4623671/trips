@@ -1,4 +1,4 @@
-/* 北海道冬旅（2/12–2/21）的投票板設定：地區分頁＋起始候選（原本討論區的 18 項 id 不變，舊票對得上；r- 開頭是 12/21 加的推薦，圖片來自 Wikimedia Commons） */
+/* 北海道冬旅（2/12–2/21）的投票板設定：地區分頁＋起始候選（原本討論區的 18 項 id 不變，舊票對得上；r- 開頭是 12/21 加的 10 個推薦，圖片來自 Wikimedia Commons） */
 window.VOTE_EXTRA = {
  "tabs": [
   [
@@ -303,21 +303,6 @@ window.VOTE_EXTRA = {
    "imgSrc": "https://commons.wikimedia.org/wiki/File:Ganso_Ramen_Street_by_zezebono_in_Sapporo%2C_Hokkaido.jpg"
   },
   {
-   "id": "r-sapporo-1",
-   "ts": "2026-12-21T00:00:05.000Z",
-   "by": "",
-   "kind": "food",
-   "place": "sapporo",
-   "title": "成吉思汗 だるま（達摩）本店",
-   "intro": "札幌最有名的烤羊肉老店，不能預約，晚上常排隊。",
-   "where": "薄野",
-   "reason": "",
-   "status": "seed",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Jingisukan_at_Asahi_Beer_Community_Hall.jpg/330px-Jingisukan_at_Asahi_Beer_Community_Hall.jpg",
-   "imgSrc": "https://commons.wikimedia.org/wiki/File:Jingisukan_at_Asahi_Beer_Community_Hall.jpg",
-   "imgNote": "示意"
-  },
-  {
    "id": "r-sapporo-2",
    "ts": "2026-12-21T00:00:06.000Z",
    "by": "",
@@ -356,20 +341,6 @@ window.VOTE_EXTRA = {
    "where": "小樽車站旁",
    "reason": "",
    "status": "seed"
-  },
-  {
-   "id": "r-otaru-1",
-   "ts": "2026-12-21T00:00:09.000Z",
-   "by": "",
-   "kind": "shop",
-   "place": "otaru",
-   "title": "LeTAO 本店",
-   "intro": "小樽起家的甜點店，雙層起司蛋糕現場吃比較好吃。",
-   "where": "堺町通",
-   "reason": "",
-   "status": "seed",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/220721_LeTAO_Otaru_Hokkaido_Japan02s3.jpg/330px-220721_LeTAO_Otaru_Hokkaido_Japan02s3.jpg",
-   "imgSrc": "https://commons.wikimedia.org/wiki/File:220721_LeTAO_Otaru_Hokkaido_Japan02s3.jpg"
   },
   {
    "id": "r-furano-0",
