@@ -56,7 +56,9 @@
   function $(id) { return document.getElementById(id); }
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
-  function okName(x) { return typeof x === "string" && !!x.trim() && x.trim().length <= 12 && !/[<>\x00-\x1f\x7f]/.test(x); }
+  // 「預覽」是測試用的名字，不當成成員，也不會用它寫進共用清單
+  var RESERVED = { "預覽": 1 };
+  function okName(x) { return typeof x === "string" && !!x.trim() && x.trim().length <= 12 && !/[<>\x00-\x1f\x7f]/.test(x) && !RESERVED[x.trim()]; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function now() { return new Date().toISOString(); }
   function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
@@ -336,7 +338,7 @@
     paintSync();
   }
   function setName(n) {
-    if (!okName(n)) { $("gateErr").textContent = "名字 1 到 12 個字。"; return; }
+    if (!okName(n)) { $("gateErr").textContent = RESERVED[String(n).trim()] ? "這個名字不能用，換一個。" : "名字 1 到 12 個字。"; return; }
     name = n.trim();
     try { localStorage.setItem(NAME_KEY, name); } catch (e) {}
     var names = load(NAMES_KEY, []); if (names.indexOf(name) < 0) { names.push(name); save(NAMES_KEY, names); }
