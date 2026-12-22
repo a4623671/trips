@@ -7,6 +7,10 @@
     "cardIntro": false,
     "cruise": false
   },
+  "shareShopping": {
+    "from": "okinawa-2026",
+    "skip": ["snacks", "food", "liquor"]
+  },
   "offlineData": [
     "https://raw.githubusercontent.com/a4623671/cruise-votes/main/trips/sapporo-2027/plan.json",
     "https://raw.githubusercontent.com/a4623671/cruise-votes/main/trips/sapporo-2027/votes.json",

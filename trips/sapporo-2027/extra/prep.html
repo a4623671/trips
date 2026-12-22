@@ -48,7 +48,7 @@ h3.st{font-size:15px;margin:14px 2px 8px;color:#0b2a4a}
 <div class="chk"><label><input type="checkbox"><span><b>信用卡2張＋現金</b>：Tomamu已付大頭，現地包車/餐飲多可刷卡，鄉下小店備現金。</span></label></div>
 <h3 class="st">交通</h3>
 <div class="chk"><label><input type="checkbox"><span><b>包車/租車二選一先定案</b>：5大人＋雪具，租車需雪胎＋4WD＋異地還車費；包車Alphard級約1台可坐（行李另計）。暴風雪JR運休是常態，自駕/包車優先。</span></label></div>
-<div class="chk"><label><input type="checkbox"><span><b>航班延誤備案</b>：2月新千歲除雪延誤常見，去程首晚札幌飯店選可免費取消，回程留3小時以上轉機緩衝。</span></label></div>
+<div class="chk"><label><input type="checkbox"><span><b>航班延誤備案</b>：2月新千歲除雪延誤常見，託凱迪最晚 2/13 03:00 前可入住，晚到先打電話；回程 2/21 18:15 起飛，15:15 前到機場。</span></label></div>
 </div>
 <div class="zone"><h2>🧳 通用區</h2>
 <div class="chk"><label><input type="checkbox"><span><b>常備藥＋處方箋影本</b>：感冒藥、腸胃藥、暈車藥（山路＋雪路）。</span></label></div>
@@ -56,7 +56,7 @@ h3.st{font-size:15px;margin:14px 2px 8px;color:#0b2a4a}
 <div class="chk"><label><input type="checkbox"><span><b>保濕＋護唇膏</b>：室內暖氣＋室外乾冷，乳液必備。</span></label></div>
 <div class="chk"><label><input type="checkbox"><span><b>伴手禮清單</b>：白色戀人、六花亭、Royce、夕張哈密瓜果凍（見討論區投票）。</span></label></div>
 </div>
-<div style="text-align:center;font-size:12px;color:#999;padding:16px 0 40px">版本 20261007-aa</div>
+<div style="text-align:center;font-size:12px;color:#999;padding:16px 0 40px">版本 20261222</div>
 </div>
 <script>
 function upd(){var c=document.querySelectorAll('input[type=checkbox]');var d=0;document.querySelectorAll('.chk').forEach(function(b){var i=b.querySelector('input');b.classList.toggle('done',i.checked);if(i.checked)d++;});document.getElementById('ptxt').textContent='準備進度 '+d+'/'+c.length;document.getElementById('pbar').style.width=(c.length?d/c.length*100:0)+'%';try{localStorage.setItem('hokkaido_prep_v1',JSON.stringify(Array.prototype.map.call(c,function(x){return x.checked?1:0;})));}catch(e){}}

@@ -38,6 +38,23 @@ a.feat .ic{width:52px;height:52px;font-size:28px;background:#fff}
 a.feat h2{font-size:20px}
 a.feat p{font-size:13px}
 a.feat .go{margin-left:auto;font-size:22px;color:#a17a3a;flex:none}
+a.feat{display:block}
+.hd{display:flex;gap:12px;align-items:center}
+.td{display:block;margin-top:12px;padding-top:10px;border-top:1px solid #dccfb4;font-size:14px;line-height:1.5}
+.td[hidden]{display:none}
+.td>span{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:3px 0}
+.td b{font-size:12.5px;line-height:21px;color:#7a5a20;font-variant-numeric:tabular-nums}
+.td i{font-style:normal;overflow-wrap:anywhere}
+.td .w{color:#8a2f1a;font-weight:700}
+.off{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.off button{position:relative;overflow:hidden;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--gold);background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.off button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.off button:disabled{cursor:default}
+.off button.ok{border-color:rgba(255,255,255,.35)}
+.off button span{position:relative}
+.off button i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(214,168,90,.4);transition:width .2s}
+.off small{flex:1;min-width:120px;font-size:12px;line-height:1.45;color:rgba(255,255,255,.72)}
+.off .del{padding:0 6px;border:0;font-weight:400;font-size:13px;color:rgba(255,255,255,.72);text-decoration:underline}
 .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;color:#8a6428;margin-bottom:2px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid a.card{flex-direction:column;gap:10px;min-height:128px}
@@ -46,6 +63,7 @@ a.sos{margin-top:10px;align-items:center;border-left:5px solid #b3261e}
 a.sos .ic{background:#fde8e6}
 a.sos .go{margin-left:auto;font-size:20px;color:#b3261e;flex:none}
 .foot{text-align:center;font-size:12px;line-height:1.6;color:#b5ced9;padding:20px 0 40px}
+.adm{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:#b5ced9;text-decoration:none}
 @media (min-width:480px){h1{font-size:32px}.grid a.card{padding:16px}}
 </style>
 </head>
@@ -53,7 +71,7 @@ a.sos .go{margin-left:auto;font-size:20px;color:#b3261e;flex:none}
 <div class="box">
 <div class="eyebrow">HOKKAIDO・2027 冬</div>
 <h1>北海道冬旅・10日</h1>
-<p class="meta">02/12 桃園 → 新千歲・5 大人・回札幌途中可順遊登別</p>
+<p class="meta">2/12 中午到新千歲・2/21 18:15 飛回台灣・5 大人</p>
 <span class="cd" id="cd"></span>
 <ol class="route" id="route" aria-label="每晚住哪裡">
 <li class="stay" data-s="2027-02-12" data-e="2027-02-13"><i></i><b>札幌</b><small>2/12–13・2晚</small></li>
@@ -61,7 +79,8 @@ a.sos .go{margin-left:auto;font-size:20px;color:#b3261e;flex:none}
 <li class="stay" data-s="2027-02-19" data-e="2027-02-20"><i></i><b>札幌</b><small>2/19–20・2晚</small></li>
 <li data-s="2027-02-21" data-e="2027-02-21"><i></i><b>返台</b><small>2/21</small></li>
 </ol>
-<a class="card feat" href="itinerary.html?v=20261117-ad"><span class="ic">🗓</span><span><span class="tag">每天必看</span><h2>10天行程初稿</h2><p>住宿一覽與入住退房時間・每日 A／B 備案・可勾選規劃</p></span><span class="go" aria-hidden="true">→</span></a>
+<a class="card feat" id="today" href="itinerary.html"><span class="hd"><span class="ic">🗓</span><span><span class="tag" id="tdTag">每天必看</span><h2 id="tdH">10天行程</h2><p id="tdP">住宿、每日 A／B 備案、可勾選規劃</p></span><span class="go" aria-hidden="true">→</span></span><span class="td" id="tdBody" hidden></span></a>
+<div class="off" id="off"><button type="button" id="offB"><span id="offT">⬇ 整站存到手機</span><i id="offF" aria-hidden="true"></i></button><small id="offS" aria-live="polite">出發前按一次，沒網路也能看</small><button type="button" class="del" id="offX" hidden>刪除</button></div>
 <div class="sec">討論與行前</div>
 <div class="grid">
 <a class="card" href="guide.html"><span class="ic">💬</span><span><h2>討論區</h2><p>札幌、小樽、富良野、旭川、登別・具名投票，全團同步</p></span></a>
@@ -73,13 +92,11 @@ a.sos .go{margin-left:auto;font-size:20px;color:#b3261e;flex:none}
 <a class="card" href="split.html"><span class="ic">💴</span><span><h2>分帳</h2><p>記誰付了什麼，拍收據自動填，最後算誰給誰</p></span></a>
 </div>
 <a class="card sos" href="emergency.html"><span class="ic">🆘</span><span><h2>緊急資訊</h2><p>110／119・駐札幌辦事處・住宿電話・暴風雪</p></span><span class="go" aria-hidden="true">→</span></a>
-<a href="admin.html" title="管理（主揪用）" aria-label="管理（主揪用）" style="position:fixed;bottom:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(16,41,63,.35);display:flex;align-items:center;justify-content:center;font-size:15px;text-decoration:none;opacity:.6">🔑</a>
-<div class="foot">圖片來自 Wikimedia Commons・價格時間出發前請複查<br>版本 20261221-sos</div>
+<div class="foot">圖片來自 Wikimedia Commons・價格時間出發前請複查<br>版本 20261222-today<br><a href="admin.html" class="adm">🔑 管理（主揪用）</a></div>
+<script src="trip-day.js?v=20261222"></script>
 <script>
 (function(){try{
-var f=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'});
-var q=(location.search.match(/[?&]d=(\d{4}-\d{2}-\d{2})/)||[])[1];
-var today=q||f.format(new Date());var t0=Date.parse(today+'T00:00:00Z'),dep=Date.parse('2027-02-12T00:00:00Z');
+var today=TripDay.today();var t0=Date.parse(today+'T00:00:00Z'),dep=Date.parse('2027-02-12T00:00:00Z');
 var n=Math.round((dep-t0)/864e5),cd=document.getElementById('cd'),txt,where='';
 [].forEach.call(document.querySelectorAll('#route li'),function(li){
   if(today>=li.getAttribute('data-s')&&today<=li.getAttribute('data-e')){li.className+=' now';where=li.querySelector('b').textContent;}
@@ -90,6 +107,75 @@ cd.textContent=txt;
 }catch(e){}})();
 </script>
 </div>
+<script>
+/* 今天卡：內容直接讀行程頁，行程改了這裡跟著變。出發前顯示第一天 */
+(function(){
+var T=TripDay,t=T.today(),i=T.DATES.indexOf(t),pre=t<T.DATES[0];
+if(!pre&&i<0)return;
+var n=pre?0:i,date=T.DATES[n],card=document.getElementById('today'),box=document.getElementById('tdBody');
+card.href='itinerary.html?day='+date;
+function row(k,v,c){var s=document.createElement('span'),b=document.createElement('b'),x=document.createElement('i');b.textContent=k;x.textContent=v;if(c)x.className=c;s.append(b,x);return s;}
+fetch('itinerary.html').then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(h){
+ var d=new DOMParser().parseFromString(h,'text/html'),st=T.state(),id='day'+n,ab=d.querySelectorAll('#ab'+n+' .ab').length;
+ var pl=ab?(st.plan[n]==='B'?'B':'A'):'';id+=pl;
+ var p=d.getElementById(id);if(!p)return;
+ var name=d.querySelectorAll('.day')[n].querySelector('small').textContent;
+ if(ab)name=d.querySelectorAll('#ab'+n+' .ab')[pl==='B'?1:0].textContent.replace(/^\S+\s*[AB]・/,'').trim();
+ document.getElementById('tdTag').textContent=pre?'每天必看':'今天・第 '+(n+1)+' 天';
+ document.getElementById('tdH').textContent=pre?'10天行程':T.label(date)+name;
+ document.getElementById('tdP').textContent=pre?'出發後這裡會自動換成當天的行程':'點進去看完整行程和備案';
+ var rows=[];
+ [].forEach.call(p.querySelectorAll('.stop'),function(s){
+  var c=s.querySelector('input[data-n]');
+  if(c){var k=c.getAttribute('data-n'),on=c.hasAttribute('checked')?!st.off[k]:!!st.on[k];if(!on)return;}
+  rows.push(row(s.querySelector('.time').textContent.replace(/（.*/,''),s.querySelector('h3').textContent));
+ });
+ var stay=[].filter.call(d.querySelectorAll('.stay-item[data-first-day]'),function(x){return +x.dataset.firstDay<=n&&n<+x.dataset.checkoutDay;})[0];
+ function paint(w){
+  var l=T.line(T.PLAN_CITY[id],date,w),a=[];
+  if(pre)a.push(row('第一天',T.label(date)+name));
+  if(l){a.push(row('天氣',l.icon+' '+l.text));if(l.warn)a.push(row('注意',l.warn,'w'));}
+  a=a.concat(rows);
+  if(stay)a.push(row('今晚住',stay.dataset.name));
+  box.replaceChildren.apply(box,a);box.hidden=false;
+ }
+ paint(null);T.weather().then(paint);
+}).catch(function(){});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&T.today()!==t)location.reload();});
+})();
+</script>
+<script src="offline-pack.js?v=20261215-del"></script>
+<script>
+/* 整站存到手機（OfflinePack 負責下載和核對） */
+(function(){
+var b=document.getElementById('offB'),t=document.getElementById('offT'),s=document.getElementById('offS'),f=document.getElementById('offF'),x=document.getElementById('offX'),busy=false;
+function when(ts){var d=new Date(ts);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function paint(label,note,ok,dis){t.textContent=label;s.textContent=note||'';b.className=ok?'ok':'';b.disabled=!!dis;f.style.width='0';}
+function more(r){return r.skipped?'，'+r.skipped+' 張照片要連網才看得到':'';}
+function refresh(){OfflinePack.status().then(function(r){
+ x.hidden=r.state==='none'||r.state==='unsupported';
+ if(r.state==='unsupported'){b.hidden=true;s.textContent='這個瀏覽器不能離線使用，請改用 Chrome 或 Safari 打開';return;}
+ if(r.state==='none')return r.online===false?paint('⬇ 整站存到手機','現在沒有網路，連上後再按',false,true):paint('⬇ 整站存到手機','約 '+OfflinePack.mb(r.sizeAll||0)+' MB，出發前連 Wi-Fi 按一次，沒網路也能看');
+ var at=r.meta&&r.meta.at?when(r.meta.at)+' 存的':'';
+ if(r.state==='ready')return paint('✓ 已存到手機',at+'，沒網路也能看'+more(r),true);
+ if(r.state==='update')return paint('⬇ 更新手機裡的版本',at+'，網站有新內容（'+(r.updateBytes<1e5?'不到 0.1':'約 '+OfflinePack.mb(r.updateBytes))+' MB）');
+ paint('⬇ 補齊沒存到的檔案','已存 '+r.have+'/'+r.total+' 個'+(r.online?'':'，連上網路再補'),false,!r.online);
+}).catch(function(){paint('⬇ 整站存到手機','出發前按一次，沒網路也能看');});}
+b.addEventListener('click',function(){
+ if(busy)return;
+ if(b.className==='ok'){s.textContent='正在確認…';refresh();return;}
+ busy=true;x.hidden=true;paint('準備中…','正在讀取檔案清單',false,true);
+ OfflinePack.download(function(p){var c=p.totalBytes?Math.min(100,Math.round(p.bytes/p.totalBytes*100)):100;f.style.width=c+'%';t.textContent='下載中 '+c+'%';s.textContent=p.done+' / '+p.total+' 個檔案，先別關掉這頁';})
+ .then(function(r){busy=false;x.hidden=false;
+  if(r.missing.length)return paint('⬇ 補齊沒存到的檔案','已存 '+r.have+'/'+r.total+' 個，再按一次補齊');
+  if(r.stale)return paint('⬇ 更新手機裡的版本','已經可以離線看；網站剛更新，幾分鐘後再按一次');
+  paint('✓ 已存到手機','剛剛存好，沒網路也能看'+more(r),true);
+ }).catch(function(e){busy=false;paint('⬇ 再試一次',(e&&e.message)||'連上網路再按一次');});
+});
+x.addEventListener('click',function(){if(busy||!confirm('刪除手機裡存的整站檔案？有網路時照常可以看。'))return;OfflinePack.clear().then(refresh);});
+refresh();
+})();
+</script>
 <script>
 try{if(sessionStorage.getItem('admin_ok')==='1'){var a=document.createElement('a');a.href='https://a4623671.github.io/trips-hub/';a.textContent='‹‹ 管理首頁';a.style.cssText='position:fixed;top:14px;left:14px;background:rgba(16,41,63,.55);color:#fff;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.2)';document.body.appendChild(a);}}catch(e){}
 </script>

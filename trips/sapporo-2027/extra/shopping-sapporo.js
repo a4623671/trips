@@ -1,5 +1,5 @@
 /* 我的採買（札幌站）
-   排行沿用沖繩站的資料和畫面（../okinawa-2026/ 的 shopping-*.js），只留全日本都買得到的品項。
+   排行沿用沖繩站的資料和畫面（建置時從沖繩站複製成 jp-shopping-*.js 和 images/，斷網也打得開），只留全日本都買得到的品項。
    清單存在 cruise-votes/trips/sapporo-2027/shopping.json：{ lists: { 名字: { items: { id: 品項 } } } }
    品項 { t 品名, p 自填單價日圓（0＝沒填）, q 數量, w 在哪買, b 已買, ts 修改時間, del 已刪, r 排行品名, g 排行分類 }
    兩支手機同時改：每個品項各自看 ts，新的贏；刪除留下 del 記號。和北海道站舊的採買頁同一份格式。 */
@@ -11,7 +11,6 @@
   var NAME_KEY = "hokkaido_name_v1", NAMES_KEY = "hokkaido_names_v1";
   var LS_LIST = P + "shop_list_v1:", LS_DIRTY = P + "shop_dirty_v1:", LS_CLOUD = P + "shop_names_v1";
   var LS_TWD = P + "shop_twd_v1", LS_RATE = P + "shop_rate_v1", LS_RATE_MINE = P + "shop_rate_mine_v1", LS_OK = P + "shop_ok_v1", LS_ONLY = P + "shop_only_todo_v1";
-  var OKI = "../okinawa-2026/";
 
   /* ---------- 排行：只留全日本買得到的 ---------- */
   var LOCAL = /沖繩|沖縄|那霸|那覇|國際通|石垣|宮古|琉球|紅芋|紅いも|泡盛|Orion|オリオン|風獅爺|シーサー|壺屋|久米島|香檸|シークヮーサー|塔可|豬肉蛋|朝蕎麥|滷豬|炸甜球|サーターアンダギー|A&W|黑糖|黒糖|金楚糕|ちんすこう|Blue Seal|BLUE SEAL|ブルーシール|月桃|首里|雪鹽|雪塩|島辣椒|八重山|南風堂|御菓子御殿|さんぴん|香片茶|海葡萄|苦瓜|ゴーヤ|美ら海|ちゅら/i;
@@ -43,8 +42,6 @@
   });
   var groupOf = new Map(); // 排行品名 → 分類
   R.groups.forEach(function (g) { if (g.hidden) return; ["video", "taiwan"].forEach(function (s) { (g[s] || []).forEach(function (e) { if (!groupOf.has(e[0])) groupOf.set(e[0], g.group); }); }); });
-  // 照片放在沖繩站的資料夾
-  OkinawaShoppingPhotos.forEach(function (v) { if (v && v.url && !/^(https?:|\/|\.\.\/)/.test(v.url)) v.url = OKI + v.url; });
   if (H) H.photos.forEach(function (p) { OkinawaShoppingPhotos.set(p[0], p[1]); });
   function photoOf(title) { return title ? OkinawaShoppingPhotos.get(title) || null : null; }
   function pricing(it) {

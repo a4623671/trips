@@ -13,6 +13,8 @@
   blocks/     大段內容（HTML、JS 片段），檔名去掉副檔名就是 ⟪block:檔名⟫，內容原樣填入。
   extra/      只有這趟才有的整個檔案（頁面、圖片），原樣複製，會蓋過 engine 的同名檔。
 
+  trip.json 的 shareShopping（from、skip）：沿用別趟的採買排行時，把資料和商品照複製進來。
+
 組好後在輸出資料夾裡產生 offline-manifest.json（整站離線下載清單）。
 engine 檔案裡用不到的鍵、填不到的鍵都會讓建置失敗，避免漏填。
 """
@@ -149,6 +151,10 @@ def build_trip(trip_id: str, out_root: Path, quiet=False) -> Path:
         dst = out / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_bytes(render_file(src, rel, values, features, blocks, used))
+    share = trip.get("shareShopping")
+    if share:  # 沿用別趟的採買排行：資料和照片複製進來，離線才存得到
+        subprocess.run(["node", str(ROOT / "tools" / "share-shopping.cjs"), str(TRIPS / share["from"] / "extra"),
+                        str(out), ",".join(share.get("skip", []))], check=True, stdout=subprocess.DEVNULL if quiet else None)
     unused_blocks = {f"block:{b}" for b in blocks} - used
     if unused_blocks:
         raise SystemExit(f"{trip_id}: 這些 blocks 沒用到：{sorted(unused_blocks)}")
