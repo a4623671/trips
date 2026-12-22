@@ -32,20 +32,6 @@ window.VOTE_EXTRA = {
  ],
  "seed": [
   {
-   "id": "h-sapporo-0",
-   "ts": "2026-10-07T00:00:01.000Z",
-   "by": "",
-   "kind": "spot",
-   "place": "sapporo",
-   "title": "札幌雪祭（大通會場）",
-   "intro": "2027 年是 2/4–2/11，我們 2/12 才到，已經結束。大通公園可以散步，但看不到雪祭。",
-   "where": "大通公園",
-   "reason": "",
-   "status": "seed",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Odori_Park_Sapporo_Snow_Festival_2007.JPG/330px-Odori_Park_Sapporo_Snow_Festival_2007.JPG",
-   "imgSrc": "https://commons.wikimedia.org/wiki/File:Odori_Park_Sapporo_Snow_Festival_2007.JPG"
-  },
-  {
    "id": "h-sapporo-1",
    "ts": "2026-10-07T00:00:02.000Z",
    "by": "",
