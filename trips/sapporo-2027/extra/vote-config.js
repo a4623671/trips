@@ -219,7 +219,7 @@ window.VOTE_EXTRA = {
    "by": "",
    "kind": "spot",
    "place": "noboribetsu",
-   "title": "支笏湖＋苔之洞門（冬季）",
+   "title": "支笏湖（冬季）",
    "intro": "冰濤祭 2027 年是 1/30–2/23，10:00–20:00，16:30 起點燈。平日 ¥1,000、假日 ¥3,000；2/20 是週六。",
    "where": "",
    "reason": "",
