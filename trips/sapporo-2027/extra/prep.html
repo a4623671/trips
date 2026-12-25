@@ -44,7 +44,7 @@ h3.st{font-size:15px;margin:14px 2px 8px;color:#0b2a4a}
 <div class="chk"><label><input type="checkbox"><span><b>防水雪靴（高筒＋防滑底）</b>：札幌薄野冰面＋Tomamu粉雪通用。市區可另備冰爪套（¥1,000上下，唐吉訶德有）。</span></label></div>
 <div class="chk"><label><input type="checkbox"><span><b>毛帽＋圍巾＋防水手套＋暖暖包</b>：霧冰平台與夜間冰村體感-15°C以下，手機會凍關機，備暖包貼手機。</span></label></div>
 <h3 class="st">證件與住宿</h3>
-<div class="chk"><label><input type="checkbox"><span><b>護照＋ESTA無需（日本免簽）</b>：效期6個月以上。RISONARE Tomamu訂房確認單列印（02/14–02/19・5晚5位・¥1,067,750・不可取消）。</span></label></div>
+<div class="chk"><label><input type="checkbox"><span><b>護照（日本免簽，不用辦簽證）</b>：效期6個月以上。RISONARE Tomamu訂房確認單列印（02/14–02/19・5晚5位・¥1,067,750・不可取消）。</span></label></div>
 <div class="chk"><label><input type="checkbox"><span><b>信用卡2張＋現金</b>：Tomamu已付大頭，現地包車/餐飲多可刷卡，鄉下小店備現金。</span></label></div>
 <h3 class="st">交通</h3>
 <div class="chk"><label><input type="checkbox"><span><b>包車/租車二選一先定案</b>：5大人＋雪具，租車需雪胎＋4WD＋異地還車費；包車Alphard級約1台可坐（行李另計）。暴風雪JR運休是常態，自駕/包車優先。</span></label></div>
@@ -55,8 +55,12 @@ h3.st{font-size:15px;margin:14px 2px 8px;color:#0b2a4a}
 <div class="chk"><label><input type="checkbox"><span><b>行動電源＋轉接頭</b>：低溫掉電快，兩顆起跳。</span></label></div>
 <div class="chk"><label><input type="checkbox"><span><b>保濕＋護唇膏</b>：室內暖氣＋室外乾冷，乳液必備。</span></label></div>
 <div class="chk"><label><input type="checkbox"><span><b>伴手禮清單</b>：白色戀人、六花亭、Royce、夕張哈密瓜果凍（見討論區投票）。</span></label></div>
+<!-- 勾選照順序存在手機，新項目一律加在最後，舊的勾選才不會錯位 -->
+<h3 class="st">出發前手續</h3>
+<div class="chk"><label><input type="checkbox"><span><b>Visit Japan Web</b>：出發前填好入境和海關資料，存一張 QR Code 截圖，沒網路也能出示。<a href="https://www.vjw.digital.go.jp/" target="_blank" rel="noopener">官方網站</a></span></label></div>
+<div class="chk"><label><input type="checkbox"><span><b>駕照日文譯本（要租車才需要）</b>：出發前到監理站辦。開車時帶駕照正本、日文譯本、護照；台灣的國際駕照在日本不能用。</span></label></div>
 </div>
-<div style="text-align:center;font-size:12px;color:#999;padding:16px 0 40px">版本 20261222</div>
+<div style="text-align:center;font-size:12px;color:#999;padding:16px 0 40px">版本 20261225-prep</div>
 </div>
 <script>
 function upd(){var c=document.querySelectorAll('input[type=checkbox]');var d=0;document.querySelectorAll('.chk').forEach(function(b){var i=b.querySelector('input');b.classList.toggle('done',i.checked);if(i.checked)d++;});document.getElementById('ptxt').textContent='準備進度 '+d+'/'+c.length;document.getElementById('pbar').style.width=(c.length?d/c.length*100:0)+'%';try{localStorage.setItem('hokkaido_prep_v1',JSON.stringify(Array.prototype.map.call(c,function(x){return x.checked?1:0;})));}catch(e){}}
